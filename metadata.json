@@ -1,0 +1,6 @@
+{
+  "name": "Lee的胡闹工房",
+  "description": "Lee的胡闹工房 —— 分享我在工业自动化、边缘智能与工业AI领域的实践笔记、工程见解与技术成果。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
