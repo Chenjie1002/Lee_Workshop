@@ -1434,6 +1434,241 @@ The current prototype has these boundaries:
 - [Espressif ESP-IDF RF coexistence guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html): background for Wi-Fi and BLE shared-RF coexistence.
 - [Texas Instruments INA226 datasheet](https://www.ti.com/lit/ds/symlink/ina226.pdf): reference for shunt measurement, current conversion, and calibration.
 `
+  },
+  {
+    id: 'it-digital-assets-1',
+    title: '当软件不再稀缺：重新理解数字资产与开发者平民化',
+    titleEn: 'When Software Is No Longer Scarce: Rethinking Digital Assets and Developer Democratization',
+    category: 'ai_it',
+    categoryEn: 'AI & IT Foundations',
+    tags: ['数字资产', '无形资产', '开发者平民化', 'AI辅助开发', '治理'],
+    tagsEn: ['Digital Assets', 'Intangible Assets', 'Developer Democratization', 'AI-Assisted Development', 'Governance'],
+    date: '2026-08-31',
+    readTime: '18 min',
+    readTimeEn: '18 min read',
+    author: '我',
+    authorEn: 'I',
+    starred: false,
+    summary: '一个真正理解问题的人，已经可以借助无代码工具、AI 编程助手或智能体做出小型可运行工具；但从原型走向可靠产品，验证、维护、数据权利和责任边界反而更重要。本文把广义数字资产、组织性无形资产与金融数字资产分开，再用短期试验、长期能力和分层资源建议判断这股变化的真实价值。',
+    summaryEn: 'A person who understands a real problem can now use no-code tools, AI coding assistants, or agents to make a small runnable tool. The distance to a prototype is shorter, but verification, maintenance, data rights, and accountability matter more when a prototype becomes a reliable product. This article separates operational, organizational, and financial digital assets, then evaluates the change through short-term experiments, long-term capability, and resource guidance by scale.',
+    content: `### 一个普通人已经可以“制造软件”
+如果一个人真正理解一个反复出现的问题，现在不必先成为专业工程师，才有机会把想法变成一个小工具。借助无代码工具、AI 编程助手或智能体，普通人可以把表格流程、查询页面、提醒规则或内部小助手做成一个能运行的原型。
+
+这件事缩短了“我知道问题”到“我能试用一个解决方案”之间的距离。它不会自动变成可靠产品：数据是否正确、权限是否合适、异常是否可处理、版本是否可回退，都还要有人负责。原型能跑，只说明想法获得了第一次反馈。
+
+我认为真正重要的变化也不是软件工程消失了，而是更多人可以参与建造。参与者增加以后，验证和维护会变成更显眼的瓶颈：谁定义成功，谁检查结果，谁在工具失效时接住业务，往往比第一版代码如何生成更重要。
+
+### 数字资产究竟是什么
+我在本文使用“数字资产”时，先说生产和组织能力，再说金融工具。它不是一个只指向代币的词，也不是把所有线上文件都贴上价值标签。
+
+1. **运营型数字资产**：软件、数据集、模型、领域知识库、可复用工作流、API、自动化规则和持续维护的文档。它们的价值在于让某种工作可以重复、改进、协作或被可靠地调用。
+2. **知识产权与组织资产**：知识产权、品牌、设计、客户信任、分发渠道、社区、流程知识，以及受训练的组织能力。这些资产经常分散在人员、流程和关系里，未必能用一个文件代表。
+3. **金融数字资产**：加密资产和受监管的代币化资产或权利。它是更窄的金融分支，不是本文默认使用的含义；讨论它时必须把价格波动、发行人、托管、适用规则和投资决定另行处理。
+
+因此，文件、提示词、数据集或代码仓库不会自动成为资产。它至少要通过六个问题的检查：权利和所有权清晰；上下文和来源可信；可复用或能形成持续能力；有人可以维护和更新；价值或避免成本可以被观察；访问、安全、合规和生命周期可治理。缺少其中一项时，我更愿意把它叫作材料、草稿或待治理资源，而不是成熟资产。
+
+### 什么条件让数字内容成为资产
+六项检查不是会计准则，也不是给任何内容估值的公式，而是我用来判断“留下这个东西是否值得”的工程门槛。
+
+- **权利和所有权清晰**：知道数据、模型、代码、品牌或文档可以由谁使用、修改、授权和撤回。
+- **上下文和来源可信**：记录它从哪里来、对应哪个版本、适用于什么场景，以及哪些部分只是推测。
+- **可复用或能形成持续能力**：内容不只解决一次性问题，还能被流程、接口、训练或决策重复使用。
+- **有人可以维护和更新**：明确负责人、更新触发条件、弃用方式和故障反馈入口。
+- **价值或避免成本可以被观察**：不必先发明一个漂亮的 ROI 数字，但要能观察采用率、可靠性、节省的重复劳动或避免的错误。
+- **访问、安全、合规和生命周期可治理**：谁能访问、如何审计、如何备份、如何删除、如何应对敏感数据与法规要求，都应有边界。
+
+这个标准解释了为什么一个很短的自动化规则可能比一大堆散落的生成文本更有价值：前者有上下文、责任和更新路径，后者可能只是暂时的输出。
+
+### 开发者平民化改变了什么
+开发者平民化不是从“不会写代码”直接跳到“自主生产系统”，而是一条连续的参与路径。电子表格和宏让业务人员先把重复计算自动化；低代码和无代码把表单、审批、数据连接与简单工作流变得更容易；AI 辅助开发再把自然语言、代码补全、测试草稿和调试建议放进同一循环；自主智能体则尝试拆解任务、调用工具并根据反馈继续执行。
+
+这条路径扩大了参与者的范围，也让领域知识更容易进入原型。但平民化并没有抹平原型与生产工程之间的差异。原型追求快速验证假设，生产工程还要处理边界条件、可观测性、性能、兼容性、权限、备份、升级、回滚、供应链和事故责任。
+
+当最初的代码生成变便宜，稀缺性就会转移到问题定义、领域上下文、数据权利、架构、集成、验证、安全、维护、责任归属和分发。代码仍然重要，只是代码不再是唯一需要投入判断的地方。
+
+### 被降低的是开发门槛，不是工程责任
+“能生成”与“能负责”是两种能力。AI 可以帮助一个人快速得到页面、查询、接口或自动化脚本，但它不知道现场流程里哪个字段有法律或安全含义，也不会自动承担数据泄露、错误通知、错误决策或停机后的责任。
+
+我会把参与者分成三种状态来观察：
+
+- **探索者**：可以用工具表达问题、做出原型、收集反馈，重点是明确边界，不把原型当成承诺。
+- **维护者**：能管理版本、测试、权限、数据来源、运行日志和回滚路径，让小工具拥有可持续的工作方式。
+- **生产责任方**：需要对外部用户、敏感数据、支付、安全、合规或运营依赖负责，必须引入专业工程、审核和正式生命周期控制。
+
+NIST 的安全软件开发框架提醒我，降低创建摩擦并不会移除安全开发实践。验证也不只包括“页面能打开”：它包括需求是否正确、数据是否有权使用、输出是否可复核、失败时是否安全，以及谁会在长期维护它。
+
+### 两个概念为什么在 AI 时代汇合
+数字资产与开发者平民化会在 AI 时代汇合，是因为 AI 同时降低了产出初稿的成本，也提高了对上下文、数据和组织流程的需求。没有可信数据、领域知识和可复用流程，模型生成的代码只是一次性回答；有了明确权利、版本、测试和维护，它才可能沉淀为运营型数字资产。
+
+#### 证据与现实检查
+WIPO 2026 的口径需要被完整保留：在它覆盖的 29 个经济体样本中，2025 年无形投资超过 10 万亿美元；软件和数据库是较快增长的无形资产类别之一。这个样本不等于每个经济体，也不能直接推出某个项目一定有商业价值。
+
+DORA 2025 把 AI 描述为组织既有优势和弱点的放大器，回报更多取决于底层组织系统，而不是工具单独存在。Stack Overflow 2025 的 AI 调查也显示，46% 的受访者不信任 AI 工具输出的准确性，信任者为 33%，这支持保留人工验证，但不能据此说 AI 没有用。
+
+GitHub Octoverse 2025 用“每秒加入一名新开发者”和 AI 推动 TypeScript 等趋势描述平台生态的变化。平台参与度、语言选择或账号增长可以说明参与扩大，却不能等同于专业能力、生产可靠性或责任承担能力。Microsoft 关于 Power Platform 卓越中心的材料属于厂商指导和案例语境：它强调治理、环境策略、可复用组件、专家支持、权限与数据管理，以及开发、测试、生产之间的生命周期，而不是一条对所有组织都成立的万能证明。
+
+NIST SSDF 把安全开发实践组织成准备组织、保护软件、产出安全软件和响应漏洞等组别，并强调要按风险、成本、可行性和资源调整。对开发者平民化来说，正确的结论是创建更容易了，但安全、来源、权限、测试和漏洞响应仍然需要被设计。
+
+OECD 2025 观察到市场参与者和政策制定者对代币化有很强兴趣，但当前采用仍然稀少，并且加密资产与受监管的代币化资产之间的区分更清楚。BIS 2025 则把代币化描述为把现实或金融资产的权利记录放到可编程平台，并把消息、对账和资产转移组合起来；它同时强调制度信任、公共权威与金融完整性仍是核心。技术能改变流程摩擦，不会自动替代治理。
+
+### 短期：未来 12—24 个月应该关注什么
+短期我建议积极关注，但只做有边界的试验，不做不加区分的迁移。优先挑选低到中等风险、重复发生、结果可观察的工作：内部资料检索、结构化报告、工单草拟、数据清洗、规则提醒和不直接驱动物理设备的辅助工具。
+
+每个试验都应在开始前写清楚问题、输入、允许的工具、人工复核点、停止条件和负责人。衡量时看采用率、错误率、处理时间、重复劳动是否减少、用户是否愿意持续使用，而不是只看生成了多少页面或多少行代码。任何涉及敏感数据、外部用户、支付、安全或运营依赖的原型，都应在进入关键流程前升级到专业工程评审。
+
+### 长期：未来 3—10 年应该投入什么
+长期更值得投入的是可拥有、可复用、可治理并且会随使用而学习的能力：有权利边界的数据、能被复用的工作流、维护中的软件、可信的分发渠道、组织学习和把非专业建造者纳入治理的能力。
+
+这不意味着专业开发者会消失，也不意味着所有组织都会走向同一种代币化经济。专业开发者的价值会更多体现在架构、验证、系统整合、可靠性、安全和复杂责任上；领域人员则更深地参与问题定义、数据准备和反馈。长期差距可能来自谁能把一次输出变成可维护、可复核、会复利的生产能力。
+
+### 个人、小团队与大企业如何配置资源
+下面是我的建议起点，不是行业标准或普遍预算比例。时间容量、风险等级和组织成熟度不同，表格应按实际情况调整。
+
+| 角色 | 短期投入 | 长期投入 | 主要风险 | 停止或升级条件 |
+| --- | --- | --- | --- | --- |
+| 个人 | 优先投入时间而不是资金；选择一个真实且反复出现的问题，做小型试验。 | 做并维护一到三个自有、可复用资产，留下来源、版本和使用说明。 | 把敏感数据放进未批准的工具；把投机性加密资产当成能力建设的一部分。 | 出现外部用户、敏感数据、支付、安全或持续运营依赖时，寻求专业复核。 |
+| 小团队 | 做一个或两个流程试点，由业务负责人、领域专家和技术复核人共同评估。 | 投入代码仓库、测试、可复用组件、数据权利、文档和支持责任。 | 试点变成影子系统，重复建设数据孤岛，没人接手维护。 | 出现外部用户、敏感数据、支付、安全或运营依赖时，升级到专业工程。 |
+| 大企业 | 选择多个受控用例，覆盖不同风险等级，保留人工复核与明确的业务所有权。 | 建立中央治理与联邦式开发者协作，使用批准的连接器和模型、身份与访问控制、资产清单、数据血缘、审计、安全软件开发生命周期和卓越中心。 | 只统计产出量，忽略采用率、可靠性、生命周期成本和跨部门责任。 | 关键流程、监管要求或跨工厂依赖出现时，先完成治理与专业评审再扩展。 |
+
+个人的优先级通常是时间而不是资金；小团队的核心不是采购更多席位，而是让一个或两个流程有人负责；大企业的难点则是把分散的创造力放进统一的身份、数据和生命周期边界里。资源配置的目的不是追逐工具数量，而是让有效的输出进入可维护的工作系统。
+
+### 哪些投入容易变成泡沫
+有几类投入很容易看起来繁忙，却没有形成能力：
+
+- **购买订阅却没有选择真实且反复出现的问题**：席位数量增长不等于工作被改善。
+- **把提示词或生成代码直接当成资产**：如果没有上下文、权利、测试、版本和维护人，它们只是暂时输出。
+- **复制影子应用和数据孤岛**：每个部门都做一个相似工具，结果是权限、口径和责任彼此分裂。
+- **只统计产出量**：页面、流程或代码越多，不代表采用率、可靠性或避免成本更好。
+- **把代币价格投机误认为生产性数字能力建设**：金融资产的风险判断不能替代软件、数据、流程和治理建设。
+- **让原型在没有所有权或生命周期控制的情况下变成生产关键**：一旦有人依赖它，就必须补齐监控、备份、变更、回滚和退出路径。
+
+我会优先停止那些没有真实用户、没有负责人、没有可观察结果或无法说明数据权利的投入；如果工具触及更高风险边界，则升级评审，而不是用更多生成量掩盖问题。
+
+### 我的判断
+我的判断是，数字资产的核心不在于给更多文件贴上“资产”标签，而在于把权利、上下文、复用、维护、价值和治理连成一条可验证的链。开发者平民化的核心也不在于人人都要转行写软件，而在于让真正理解问题的人可以更早参与建造，同时让专业工程责任更清楚。
+
+未来的差距，主要不会发生在“能不能生成代码的人”和“不能生成代码的人”之间，而会发生在个人和组织能不能把数字输出变成可信、可维护、会复利的生产能力之间。
+
+### 参考资料
+- [WIPO World Intangible Investment Highlights 2026](https://www.wipo.int/web-publications/world-intangible-investment-highlights-2026/en/key-trends-and-insights.html)
+- [DORA State of AI-assisted Software Development 2025](https://dora.dev/research/2025/dora-report/)
+- [Stack Overflow Developer Survey 2025 — AI](https://survey.stackoverflow.co/2025/ai)
+- [GitHub Octoverse 2025](https://github.blog/octoverse/)
+- [Microsoft Power Platform Center of Excellence guidance](https://learn.microsoft.com/en-us/power-platform/guidance/adoption/coe)
+- [NIST Secure Software Development Framework](https://csrc.nist.gov/projects/ssdf)
+- [OECD Tokenisation of assets and distributed ledger technologies in financial markets](https://www.oecd.org/en/publications/tokenisation-of-assets-and-distributed-ledger-technologies-in-financial-markets_40e7f217-en.html)
+- [BIS Annual Economic Report 2025, Chapter III](https://www.bis.org/publ/arpdf/ar2025e3.htm)
+`,
+    contentEn: `### An ordinary person can now “make software”
+If a person genuinely understands a recurring problem, they no longer need to become a professional engineer before trying a solution. With no-code tools, AI coding assistants, or agents, an ordinary person can turn a spreadsheet routine, a lookup page, a reminder rule, or a small internal helper into a runnable prototype.
+
+That shortens the distance between “I understand the problem” and “I can try a solution.” It does not automatically make a reliable product: data quality, permissions, failure handling, rollback, and ownership still need deliberate work. A runnable prototype is evidence that an idea has received an initial test, not evidence that production obligations have disappeared.
+
+The important change is not that software engineering goes away. More people can participate in building, and verification and maintenance become more visible bottlenecks. Who defines success, checks the result, responds when the tool fails, and owns the long tail often matters more than how the first code was generated.
+
+### What digital assets actually are
+In this article, “digital assets” starts with production and organizational capability, then distinguishes financial instruments. It is not a synonym for tokens, and not every online file deserves an asset label.
+
+1. **Operational digital assets**: software, datasets, models, domain knowledge bases, reusable workflows, APIs, automation rules, and maintained documentation. Their value is the ability to repeat, improve, coordinate, or reliably invoke work.
+2. **Intellectual and organizational assets**: intellectual property, brands, design, customer trust, distribution channels, communities, process knowledge, and trained organizational capability. These are often spread across people, processes, and relationships rather than represented by one file.
+3. **Financial digital assets**: crypto-assets and regulated tokenized claims. This is a narrower financial branch and not the default meaning in this article; it requires separate treatment of volatility, issuers, custody, applicable rules, and personal financial decisions.
+
+In practical terms, a file, prompt, dataset, or code repository is not automatically an asset. I use six tests: rights and ownership are clear; context and provenance are trustworthy; it is reusable or creates continuing capability; someone can maintain and update it; value or avoided cost can be observed; access, security, compliance, and lifecycle are governable. When one of these is missing, I would call the item material, a draft, or an ungoverned resource rather than a mature asset.
+
+### What makes digital content an asset
+These six tests are not accounting rules and not a valuation formula. They are my engineering threshold for deciding whether keeping and maintaining a piece of content is worthwhile.
+
+- **Rights and ownership are clear**: the permitted users, editors, licensors, and revocation path are known.
+- **Context and provenance are trustworthy**: origin, version, intended setting, and uncertain parts are recorded.
+- **It is reusable or creates continuing capability**: it can be used by a process, interface, training loop, or decision more than once.
+- **Someone can maintain and update it**: an owner, update trigger, deprecation path, and feedback channel exist.
+- **Value or avoided cost can be observed**: adoption, reliability, avoided rework, or fewer errors can be observed without inventing a universal ROI number.
+- **Access, security, compliance, and lifecycle are governable**: access, audit, backup, deletion, sensitive-data handling, and regulatory boundaries are designed.
+
+This is why a short automation rule with context, ownership, and an update path can be more valuable than a large pile of disconnected generated text.
+
+### What developer democratization changes
+Developer democratization is not a jump from “cannot code” to “can ship production systems.” It is a continuum. Spreadsheets and macros first let business users automate repeated calculations; low-code and no-code tools lower the cost of forms, approvals, data connections, and simple workflows; AI-assisted coding brings natural language, completion, test drafts, and debugging suggestions into one loop; autonomous agents then attempt to decompose tasks, call tools, and continue from feedback.
+
+This continuum expands participation and lets domain context enter prototypes earlier. It does not erase the difference between prototyping and production engineering. Production still requires boundary conditions, observability, performance, compatibility, permissions, backups, upgrades, rollback, supply-chain review, and accountable ownership.
+
+When initial code generation becomes cheaper, scarcity moves toward problem definition, domain context, data rights, architecture, integration, verification, security, maintenance, accountability, and distribution. Code still matters; it is simply no longer the only place where judgment and investment are required.
+
+### The threshold is lower, not the engineering responsibility
+“Can generate” and “can be accountable” are different capabilities. AI can help someone obtain a page, query, interface, or automation draft quickly. It does not know which field carries safety or legal significance in a local process, and it does not automatically own the consequences of a data leak, wrong notification, wrong decision, or outage.
+
+I find it useful to distinguish three states:
+
+- **Explorer**: expresses a problem, makes a prototype, and collects feedback while keeping claims bounded.
+- **Maintainer**: manages versions, tests, permissions, data provenance, logs, and rollback so a small tool has a sustainable operating path.
+- **Production owner**: takes responsibility for external users, sensitive data, payments, safety, compliance, or operational dependence and brings in professional engineering, review, and formal lifecycle controls.
+
+NIST’s secure software guidance reinforces that lower creation friction does not remove secure-development practices. Verification is not just “the page opens”; it asks whether the requirement is right, the data is authorized, the output is reviewable, failure is safe, and someone will maintain the system.
+
+### Why the two ideas converge in the AI era
+Digital assets and developer democratization converge in the AI era because AI lowers the cost of producing a first output while increasing the need for context, data, and organizational process. Without trusted data, domain knowledge, and reusable workflows, generated code is a one-off answer. With rights, versions, tests, and maintenance, it can become an operational digital asset.
+
+#### Evidence and reality check
+The WIPO 2026 scope matters: across the 29 economies covered in its sample, intangible investment exceeded USD 10 trillion in 2025, and software and databases were among the faster-growing intangible categories. That sample is not every economy, and it cannot by itself establish the commercial value of any specific project.
+
+DORA’s 2025 report describes AI as an amplifier of existing organizational strengths and weaknesses; returns depend more on the underlying organizational system than on tools in isolation. Stack Overflow’s 2025 AI survey reports that 46% of respondents actively distrust the accuracy of AI-tool output while 33% trust it, with only a small fraction reporting high trust. That supports human verification; it does not prove that AI is ineffective.
+
+GitHub’s Octoverse 2025 highlights a new developer joining GitHub every second and AI driving changes in language and tool choices. Platform participation, language preference, or account growth can signal broader participation, but they do not prove professional competence, production reliability, or accountability. Microsoft’s Power Platform Center of Excellence material is vendor guidance and case-context evidence: it points to governance, environment strategy, reusable components, expert support, identity and data management, and a lifecycle spanning development, testing, and production. It is not universal proof for every organization.
+
+NIST’s SSDF organizes secure-development practices around preparing the organization, protecting the software, producing well-secured software, and responding to vulnerabilities. It also emphasizes adjusting practices to risk, cost, feasibility, and resources. The practical lesson for democratization is that creating is easier, while security, provenance, permission, testing, and vulnerability response still need design.
+
+The OECD’s 2025 report notes strong interest in tokenisation while adoption remains scarce, and it draws a clearer distinction between crypto-assets and regulated tokenized assets. The BIS 2025 chapter describes tokenisation as recording claims on real or financial assets on a programmable platform and integrating messaging, reconciliation, and asset transfer. It also keeps institutional trust, public authority, and financial integrity at the center. Better transaction plumbing does not remove governance.
+
+### Short term: What to focus on in the next 12–24 months
+In the short term, I recommend active attention with bounded experiments, not indiscriminate migration. Start with recurring, low-to-medium-risk workflows whose outcomes can be observed: internal retrieval, structured reporting, work-order drafts, data cleaning, rule-based reminders, and assistance that does not directly drive physical equipment.
+
+Before each experiment, define the problem, inputs, permitted tools, human review points, stop conditions, and accountable owner. Measure adoption, error rate, handling time, reduced rework, and continued use rather than only generated pages or lines of code. When external users, sensitive data, payments, safety, or operational dependence appear, a prototype should move to professional engineering review before it enters a critical workflow.
+
+### Long term: What to invest in over the next 3–10 years
+Over a longer horizon, the durable investments are owned data with clear rights, reusable workflows, maintained software, trusted distribution, organizational learning, and the ability to govern nonprofessional builders.
+
+This does not mean professional developers disappear, and it does not imply a guaranteed tokenized economy. Professional developers will remain important for architecture, verification, integration, reliability, security, and complex accountability; domain people will participate more deeply in problem definition, data preparation, and feedback. The durable gap may be between those who can turn an output into trusted, maintained, compounding production capability and those who cannot.
+
+### How individuals, small teams, and large enterprises should allocate resources
+My suggested starting point is an author view, not an industry standard or a universal budget ratio. Time capacity, risk, and organizational maturity should change the table.
+
+| Role | Short-term investment | Long-term investment | Main risks | Stop or escalate when |
+| --- | --- | --- | --- | --- |
+| Individual | Prioritize time before capital; select one real recurring problem and run a small experiment. | Create and maintain one to three owned, reusable assets with provenance, versions, and usage notes. | Put sensitive data into unapproved tools; treat speculative crypto exposure as capability building. | When external users, sensitive data, payments, safety, or operational dependence appear, seek professional review. |
+| Small team | Run one or two workflow pilots with a business owner, domain expert, and technical reviewer. | Invest in repositories, tests, reusable components, data rights, documentation, and support ownership. | Let a pilot become shadow applications and data silos with no maintainer. | When external users, sensitive data, payments, safety, or operational dependence appear, move to professional engineering. |
+| Large enterprise | Choose several controlled use cases across risk levels with human review and explicit business ownership. | Establish central governance with federated makers, approved connectors and models, identity and access controls, asset inventory, lineage, audit, secure SDLC, and a Center of Excellence. | Measure output volume while ignoring adoption, reliability, lifecycle cost, and cross-functional accountability. | When critical workflows, regulatory requirements, or multi-plant dependencies appear, complete governance and professional review before scaling. |
+
+For an individual, the priority is usually time before capital. For a small team, the core is ownership of one or two workflows rather than more seats. For a large enterprise, the challenge is placing distributed creativity inside consistent identity, data, and lifecycle boundaries. The point is not tool count; it is an operating system in which useful output can be maintained.
+
+### What investments are likely to become bubbles
+Several investments can look busy without building capability:
+
+- **Buying subscriptions without selecting a real recurring problem**: more seats do not prove better work.
+- **Treating prompts or generated code as durable assets without context, rights, tests, or maintenance**: the output may be temporary.
+- **Duplicating shadow applications and data silos**: each department builds a similar tool and fragments permissions, definitions, and ownership.
+- **Measuring output volume rather than adoption, reliability, or avoided cost**: more pages, flows, or code do not automatically create value.
+- **Confusing token price speculation with building productive digital capability**: financial risk judgment is not a substitute for software, data, process, or governance.
+- **Letting a prototype become production-critical without ownership or lifecycle controls**: monitoring, backup, change, rollback, and exit paths are still required.
+
+The two recurring traps are buying subscriptions without selecting a real recurring problem and measuring output volume rather than adoption, reliability, or avoided cost.
+
+I would stop an investment when it has no real user, no accountable owner, no observable outcome, or no explainable data right. When the risk boundary rises, the next step is review and escalation, not more generated volume.
+
+### My judgment
+My judgment is that digital assets are not created by labeling more files as assets. They are created when rights, context, reuse, maintenance, value, and governance form a verifiable chain. Developer democratization is not a demand that everyone become a software specialist; it is an invitation for people who understand real problems to participate earlier while professional responsibility becomes clearer.
+
+The future gap is not primarily between people who can and cannot generate code. It is between people and organizations that can or cannot turn digital output into trusted, maintained, compounding production capability.
+
+### References
+- [WIPO World Intangible Investment Highlights 2026](https://www.wipo.int/web-publications/world-intangible-investment-highlights-2026/en/key-trends-and-insights.html)
+- [DORA State of AI-assisted Software Development 2025](https://dora.dev/research/2025/dora-report/)
+- [Stack Overflow Developer Survey 2025 — AI](https://survey.stackoverflow.co/2025/ai)
+- [GitHub Octoverse 2025](https://github.blog/octoverse/)
+- [Microsoft Power Platform Center of Excellence guidance](https://learn.microsoft.com/en-us/power-platform/guidance/adoption/coe)
+- [NIST Secure Software Development Framework](https://csrc.nist.gov/projects/ssdf)
+- [OECD Tokenisation of assets and distributed ledger technologies in financial markets](https://www.oecd.org/en/publications/tokenisation-of-assets-and-distributed-ledger-technologies-in-financial-markets_40e7f217-en.html)
+- [BIS Annual Economic Report 2025, Chapter III](https://www.bis.org/publ/arpdf/ar2025e3.htm)
+`
   }
 ];
 

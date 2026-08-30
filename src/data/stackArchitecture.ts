@@ -613,6 +613,14 @@ export const ARTICLE_STACK_BINDINGS: ArticleStackBinding[] = [
     capabilityIds: ['sense_collect', 'deterministic_control', 'protocol_connectivity', 'buffer_preprocess'],
     relationSummaryZh: '电机驱动样机连接现场执行、控制逻辑、运行数据采集与 BLE 本地交互。',
     relationSummaryEn: 'The motor-driver prototype connects field actuation, control logic, operating-data acquisition, and local BLE interaction.'
+  },
+  {
+    articleId: 'it-digital-assets-1',
+    primaryNodeId: 'cross_domain_practice',
+    relatedNodeIds: ['industrial_cloud_ai', 'business_planning'],
+    capabilityIds: ['ai_inference', 'historian_storage', 'cross_site_analytics'],
+    relationSummaryZh: '数字资产与开发者平民化跨越软件、数据、组织能力、治理和企业投资边界。',
+    relationSummaryEn: 'Digital assets and developer democratization span software, data, organizational capability, governance, and enterprise investment boundaries.'
   }
 ];
 

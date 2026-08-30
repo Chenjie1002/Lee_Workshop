@@ -12,6 +12,7 @@ const expectedArticleIds = [
   'edge-st-2',
   'it-llm-1',
   'it-llm-2',
+  'it-digital-assets-1',
   'plc-1',
   'plc-2',
   'scada-1',
@@ -24,7 +25,7 @@ const expectedArticleIds = [
   'hw-art-2'
 ] as const;
 
-const textOnlyArticleIds = new Set(['hw-art-2']);
+const textOnlyArticleIds = new Set(['hw-art-2', 'it-digital-assets-1']);
 const coverArticleIds = expectedArticleIds.filter((articleId) => !textOnlyArticleIds.has(articleId));
 const f01RequiredHeadingsZh = [
   '### 这是什么？',
@@ -69,6 +70,55 @@ const f01BannedLiterals = [
   '2MB Embedded PSRAM',
   '0x4327',
   '64 次过采样'
+] as const;
+const g01RequiredHeadingsZh = [
+  '### 一个普通人已经可以“制造软件”',
+  '### 数字资产究竟是什么',
+  '### 什么条件让数字内容成为资产',
+  '### 开发者平民化改变了什么',
+  '### 被降低的是开发门槛，不是工程责任',
+  '### 两个概念为什么在 AI 时代汇合',
+  '### 短期：未来 12—24 个月应该关注什么',
+  '### 长期：未来 3—10 年应该投入什么',
+  '### 个人、小团队与大企业如何配置资源',
+  '### 哪些投入容易变成泡沫',
+  '### 我的判断',
+  '### 参考资料'
+] as const;
+const g01RequiredHeadingsEn = [
+  '### An ordinary person can now “make software”',
+  '### What digital assets actually are',
+  '### What makes digital content an asset',
+  '### What developer democratization changes',
+  '### The threshold is lower, not the engineering responsibility',
+  '### Why the two ideas converge in the AI era',
+  '### Short term: What to focus on in the next 12–24 months',
+  '### Long term: What to invest in over the next 3–10 years',
+  '### How individuals, small teams, and large enterprises should allocate resources',
+  '### What investments are likely to become bubbles',
+  '### My judgment',
+  '### References'
+] as const;
+const g01RequiredPrimarySourceUrls = [
+  'https://www.wipo.int/web-publications/world-intangible-investment-highlights-2026/en/key-trends-and-insights.html',
+  'https://dora.dev/research/2025/dora-report/',
+  'https://survey.stackoverflow.co/2025/ai',
+  'https://github.blog/octoverse/',
+  'https://learn.microsoft.com/en-us/power-platform/guidance/adoption/coe',
+  'https://csrc.nist.gov/projects/ssdf',
+  'https://www.oecd.org/en/publications/tokenisation-of-assets-and-distributed-ledger-technologies-in-financial-markets_40e7f217-en.html',
+  'https://www.bis.org/publ/arpdf/ar2025e3.htm'
+] as const;
+const g01BannedLiterals = [
+  '数字资产就是加密货币',
+  '人人都是程序员',
+  '不再需要专业开发者',
+  'AI 会取代所有开发者',
+  '代码不再重要',
+  '保证收益',
+  '稳赚',
+  '零风险',
+  '必然升值'
 ] as const;
 
 const requiredUiFiles = [
@@ -283,6 +333,259 @@ if (!f01Article) {
   }
 }
 
+const g01Article = INITIAL_ARTICLES.find((article) => article.id === 'it-digital-assets-1');
+if (!g01Article) {
+  errors.push('missing G01 article it-digital-assets-1');
+} else {
+  if (g01Article.category !== 'ai_it') {
+    errors.push('it-digital-assets-1: category must be ai_it');
+  }
+  if (g01Article.categoryEn !== 'AI & IT Foundations') {
+    errors.push('it-digital-assets-1: categoryEn must be AI & IT Foundations');
+  }
+  if (g01Article.title !== '当软件不再稀缺：重新理解数字资产与开发者平民化') {
+    errors.push('it-digital-assets-1: Chinese title is incorrect');
+  }
+  if (g01Article.titleEn !== 'When Software Is No Longer Scarce: Rethinking Digital Assets and Developer Democratization') {
+    errors.push('it-digital-assets-1: English title is incorrect');
+  }
+  if (g01Article.date !== '2026-08-31') {
+    errors.push('it-digital-assets-1: date must be 2026-08-31');
+  }
+  if (g01Article.author !== '我' || g01Article.authorEn !== 'I') {
+    errors.push('it-digital-assets-1: author metadata must be first-person bilingual');
+  }
+
+  const requiredG01Strings = [
+    ['summary', g01Article.summary],
+    ['summaryEn', g01Article.summaryEn],
+    ['content', g01Article.content],
+    ['contentEn', g01Article.contentEn],
+    ['readTime', g01Article.readTime],
+    ['readTimeEn', g01Article.readTimeEn]
+  ] as const;
+  for (const [field, value] of requiredG01Strings) {
+    if (typeof value !== 'string' || !value.trim()) {
+      errors.push(`it-digital-assets-1: ${field} must be non-empty`);
+    }
+  }
+  if (g01Article.tags.length === 0 || g01Article.tags.some((tag) => !tag.trim())) {
+    errors.push('it-digital-assets-1: Chinese tags must be non-empty');
+  }
+  if (!g01Article.tagsEn || g01Article.tagsEn.length === 0 || g01Article.tagsEn.some((tag) => !tag.trim())) {
+    errors.push('it-digital-assets-1: English tags must be non-empty');
+  }
+  if (g01Article.tagsEn && g01Article.tagsEn.length !== g01Article.tags.length) {
+    errors.push('it-digital-assets-1: bilingual tag counts must match');
+  }
+
+  for (const textOnlyField of ['cover', 'attachments', 'codeSnippet', 'valueOutcomes'] as const) {
+    if (Object.prototype.hasOwnProperty.call(g01Article, textOnlyField)) {
+      errors.push(`it-digital-assets-1: text-only article must not define ${textOnlyField}`);
+    }
+  }
+
+  const g01ZhBody = g01Article.content;
+  const g01EnBody = g01Article.contentEn || '';
+  const g01HeadingOrderCheck = (body: string, headings: readonly string[], language: string) => {
+    let previousIndex = -1;
+    for (const heading of headings) {
+      const currentIndex = body.indexOf(heading);
+      if (currentIndex <= previousIndex) {
+        errors.push(`it-digital-assets-1: ${language} heading order is invalid at ${heading}`);
+        break;
+      }
+      previousIndex = currentIndex;
+    }
+  };
+  g01HeadingOrderCheck(g01ZhBody, g01RequiredHeadingsZh, 'Chinese');
+  g01HeadingOrderCheck(g01EnBody, g01RequiredHeadingsEn, 'English');
+
+  const g01SearchText = [
+    g01Article.title,
+    g01Article.titleEn,
+    g01Article.summary,
+    g01Article.summaryEn,
+    ...g01Article.tags,
+    ...(g01Article.tagsEn || []),
+    g01ZhBody,
+    g01EnBody
+  ].filter((value): value is string => typeof value === 'string').join('\n');
+  for (const bannedLiteral of g01BannedLiterals) {
+    if (g01SearchText.includes(bannedLiteral)) {
+      errors.push(`it-digital-assets-1: banned literal remains: ${bannedLiteral}`);
+    }
+  }
+  if (g01ZhBody.includes('我们') || g01ZhBody.includes('LEE')) {
+    errors.push('it-digital-assets-1: Chinese body contains prohibited first-person or studio wording');
+  }
+
+  const g01RequiredZhConcepts = [
+    '运营型数字资产',
+    '知识产权与组织资产',
+    '金融数字资产',
+    '加密资产',
+    '受监管的代币化资产',
+    '不是本文默认使用的含义',
+    '文件、提示词、数据集或代码仓库不会自动成为资产',
+    '权利和所有权清晰',
+    '上下文和来源可信',
+    '可复用或能形成持续能力',
+    '有人可以维护和更新',
+    '价值或避免成本可以被观察',
+    '访问、安全、合规和生命周期可治理'
+  ];
+  for (const requiredText of g01RequiredZhConcepts) {
+    if (!g01ZhBody.includes(requiredText)) {
+      errors.push(`it-digital-assets-1: missing Chinese concept contract: ${requiredText}`);
+    }
+  }
+  const g01RequiredEnConcepts = [
+    'Operational digital assets',
+    'Intellectual and organizational assets',
+    'Financial digital assets',
+    'crypto-assets',
+    'regulated tokenized claims',
+    'not the default meaning in this article',
+    'a file, prompt, dataset, or code repository is not automatically an asset',
+    'rights and ownership are clear',
+    'context and provenance are trustworthy',
+    'reusable or creates continuing capability',
+    'someone can maintain and update it',
+    'value or avoided cost can be observed',
+    'access, security, compliance, and lifecycle are governable'
+  ];
+  for (const requiredText of g01RequiredEnConcepts) {
+    if (!g01EnBody.includes(requiredText)) {
+      errors.push(`it-digital-assets-1: missing English concept contract: ${requiredText}`);
+    }
+  }
+
+  const g01RequiredZhResourceTerms = [
+    '| 个人 |',
+    '| 小团队 |',
+    '| 大企业 |',
+    '时间而不是资金',
+    '一个真实且反复出现的问题',
+    '一到三个',
+    '敏感数据',
+    '投机性加密资产',
+    '一个或两个流程试点',
+    '业务负责人',
+    '领域专家',
+    '技术复核人',
+    '外部用户',
+    '支付',
+    '安全',
+    '运营依赖',
+    '多个受控用例',
+    '联邦式开发者',
+    '批准的连接器和模型',
+    '身份与访问控制',
+    '资产清单',
+    '数据血缘',
+    '审计',
+    '安全软件开发生命周期',
+    '卓越中心',
+    '采用率',
+    '生命周期成本'
+  ];
+  for (const requiredText of g01RequiredZhResourceTerms) {
+    if (!g01ZhBody.includes(requiredText)) {
+      errors.push(`it-digital-assets-1: missing Chinese resource-matrix term: ${requiredText}`);
+    }
+  }
+  const g01RequiredEnResourceTerms = [
+    '| Individual |',
+    '| Small team |',
+    '| Large enterprise |',
+    'time before capital',
+    'one real recurring problem',
+    'one to three',
+    'sensitive data',
+    'speculative crypto exposure',
+    'one or two workflow pilots',
+    'business owner',
+    'domain expert',
+    'technical reviewer',
+    'external users',
+    'payments',
+    'safety',
+    'operational dependence',
+    'several controlled use cases',
+    'federated makers',
+    'approved connectors and models',
+    'identity and access controls',
+    'asset inventory',
+    'lineage',
+    'audit',
+    'secure SDLC',
+    'Center of Excellence',
+    'adoption',
+    'lifecycle cost'
+  ];
+  for (const requiredText of g01RequiredEnResourceTerms) {
+    if (!g01EnBody.includes(requiredText)) {
+      errors.push(`it-digital-assets-1: missing English resource-matrix term: ${requiredText}`);
+    }
+  }
+  if (!g01ZhBody.includes('我的建议起点') || !g01EnBody.includes('My suggested starting point')) {
+    errors.push('it-digital-assets-1: resource matrix is missing an explicit author-view starting-point label');
+  }
+  if (!g01ZhBody.includes('12—24 个月') || !g01ZhBody.includes('3—10 年') || !g01EnBody.includes('12–24 months') || !g01EnBody.includes('3–10 years')) {
+    errors.push('it-digital-assets-1: short-term and long-term horizons are incomplete');
+  }
+
+  for (const requiredFailureMode of [
+    '购买订阅却没有选择真实且反复出现的问题',
+    '影子应用和数据孤岛',
+    '只统计产出量',
+    '代币价格投机',
+    '生产关键'
+  ]) {
+    if (!g01ZhBody.includes(requiredFailureMode)) {
+      errors.push(`it-digital-assets-1: missing Chinese failure mode: ${requiredFailureMode}`);
+    }
+  }
+  for (const requiredFailureMode of [
+    'buying subscriptions without selecting a real recurring problem',
+    'shadow applications and data silos',
+    'measuring output volume',
+    'token price speculation',
+    'production-critical'
+  ]) {
+    if (!g01EnBody.includes(requiredFailureMode)) {
+      errors.push(`it-digital-assets-1: missing English failure mode: ${requiredFailureMode}`);
+    }
+  }
+
+  const firstDefinitionIndex = g01ZhBody.indexOf(g01RequiredHeadingsZh[1]);
+  const firstSourceIndex = g01ZhBody.indexOf(g01RequiredHeadingsZh[g01RequiredHeadingsZh.length - 1]);
+  const firstMatrixIndex = g01ZhBody.indexOf(g01RequiredHeadingsZh[8]);
+  if (firstDefinitionIndex < 0 || firstMatrixIndex < 0 || firstSourceIndex < 0 || firstMatrixIndex < firstDefinitionIndex || firstSourceIndex < firstDefinitionIndex) {
+    errors.push('it-digital-assets-1: reader-first opening order is invalid');
+  }
+  for (const openingMarker of ['无代码工具', 'AI 编程助手', '智能体', '不会自动变成可靠产品', '验证和维护']) {
+    if (!g01ZhBody.includes(openingMarker)) {
+      errors.push(`it-digital-assets-1: plain-language opening is missing: ${openingMarker}`);
+    }
+  }
+
+  const g01ZhTableHeader = '| 角色 | 短期投入 | 长期投入 | 主要风险 | 停止或升级条件 |';
+  const g01EnTableHeader = '| Role | Short-term investment | Long-term investment | Main risks | Stop or escalate when |';
+  if (!g01ZhBody.includes(g01ZhTableHeader) || !g01EnBody.includes(g01EnTableHeader)) {
+    errors.push('it-digital-assets-1: bilingual resource matrix table headers are missing');
+  }
+  for (const officialReference of g01RequiredPrimarySourceUrls) {
+    if (!g01SearchText.includes(officialReference)) {
+      errors.push(`it-digital-assets-1: missing required primary source URL ${officialReference}`);
+    }
+  }
+  if (/!\[[^\]]*\]\(|<img\b|\/images\/|\.(?:webp|png|jpe?g)\b/i.test(`${g01ZhBody}\n${g01EnBody}`)) {
+    errors.push('it-digital-assets-1: article body contains an image or placeholder reference');
+  }
+}
+
 const sourceText = requiredUiFiles
   .filter((relativePath) => fs.existsSync(path.join(projectRoot, relativePath)))
   .map((relativePath) => fs.readFileSync(path.join(projectRoot, relativePath), 'utf8'))
@@ -326,6 +629,56 @@ const navbarSource = fs.readFileSync(navbarPath, 'utf8');
 const navigationDirectorySource = fs.readFileSync(navigationDirectoryPath, 'utf8');
 const appSource = fs.readFileSync(appPath, 'utf8');
 const typesSource = fs.readFileSync(typesPath, 'utf8');
+const migrationFunctionStart = appSource.indexOf('export function mergeCanonicalArticles');
+if (migrationFunctionStart < 0) {
+  errors.push('article migration function mergeCanonicalArticles is missing');
+} else {
+  const migrationFunctionOpeningBrace = appSource.indexOf('{', migrationFunctionStart);
+  let migrationFunctionEnd = -1;
+  let braceDepth = 0;
+  for (let index = migrationFunctionOpeningBrace; index < appSource.length; index += 1) {
+    if (appSource[index] === '{') braceDepth += 1;
+    if (appSource[index] === '}') {
+      braceDepth -= 1;
+      if (braceDepth === 0) {
+        migrationFunctionEnd = index + 1;
+        break;
+      }
+    }
+  }
+  const migrationFunctionSource = migrationFunctionEnd > migrationFunctionOpeningBrace
+    ? appSource.slice(migrationFunctionStart, migrationFunctionEnd)
+    : '';
+  const migrationContractPatterns = [
+    ['saved article iteration', /for\s*\(const savedArticle of savedArticles\)/],
+    ['saved duplicate guard', /seenIds\.has\(savedArticle\.id\)/],
+    ['saved article retention', /mergedArticles\.push\(articleToKeep\)/],
+    ['canonical lookup for saved article', /INITIAL_ARTICLES\.find\(\(article\) => article\.id === savedArticle\.id\)/],
+    ['canonical cover fallback', /canonicalArticle\?\.cover && !savedArticle\.cover/],
+    ['saved article spread', /\{\s*\.\.\.savedArticle,\s*cover:\s*canonicalArticle\.cover\s*\}/],
+    ['missing canonical iteration', /for\s*\(const canonicalArticle of INITIAL_ARTICLES\)/],
+    ['missing canonical duplicate guard', /seenIds\.has\(canonicalArticle\.id\)/],
+    ['missing canonical retention', /mergedArticles\.push\(canonicalArticle\)/],
+    ['saved id registration', /seenIds\.add\(savedArticle\.id\)/],
+    ['canonical id registration', /seenIds\.add\(canonicalArticle\.id\)/],
+    ['merged result', /return mergedArticles/]
+  ] as const;
+  for (const [label, pattern] of migrationContractPatterns) {
+    if (!pattern.test(migrationFunctionSource)) {
+      errors.push('article migration contract is missing ' + label);
+    }
+  }
+}
+for (const [label, pattern] of [
+  ['saved JSON input', /const savedArticles = JSON\.parse\(saved\) as Article\[\];/],
+  ['initializer migration call', /return mergeCanonicalArticles\(savedArticles\);/],
+  ['empty-state fallback', /if \(!saved\) return INITIAL_ARTICLES;/],
+  ['invalid-JSON fallback', /catch\s*\{\s*return INITIAL_ARTICLES;\s*\}/]
+] as const) {
+  if (!pattern.test(appSource)) {
+    errors.push('article migration initializer is missing ' + label);
+  }
+}
 const storyDataMatch = progressiveSource.match(/const INDUSTRY_STACK_STORIES: GuidedTopic\[\] = \[([\s\S]*?)\n\];/);
 const storyDataSource = storyDataMatch?.[1] || '';
 const expectedStoryIds = [

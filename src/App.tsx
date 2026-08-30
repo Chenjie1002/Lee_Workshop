@@ -52,6 +52,30 @@ import { PlatformAdvisorModal } from './components/PlatformAdvisorModal';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { AiAssistantBubble } from './components/AiAssistantBubble';
 
+export function mergeCanonicalArticles(savedArticles: Article[]): Article[] {
+  const mergedArticles: Article[] = [];
+  const seenIds = new Set<string>();
+
+  for (const savedArticle of savedArticles) {
+    if (seenIds.has(savedArticle.id)) continue;
+    const canonicalArticle = INITIAL_ARTICLES.find((article) => article.id === savedArticle.id);
+    const articleToKeep =
+      canonicalArticle?.cover && !savedArticle.cover
+        ? { ...savedArticle, cover: canonicalArticle.cover }
+        : savedArticle;
+    mergedArticles.push(articleToKeep);
+    seenIds.add(savedArticle.id);
+  }
+
+  for (const canonicalArticle of INITIAL_ARTICLES) {
+    if (seenIds.has(canonicalArticle.id)) continue;
+    mergedArticles.push(canonicalArticle);
+    seenIds.add(canonicalArticle.id);
+  }
+
+  return mergedArticles;
+}
+
 export default function App() {
   // Theme & Language & Role Preferences
   const [theme, setTheme] = useState<AppTheme>(() => {
@@ -122,12 +146,7 @@ export default function App() {
 
     try {
       const savedArticles = JSON.parse(saved) as Article[];
-      return savedArticles.map((savedArticle) => {
-        const canonicalArticle = INITIAL_ARTICLES.find((article) => article.id === savedArticle.id);
-        return canonicalArticle?.cover && !savedArticle.cover
-          ? { ...savedArticle, cover: canonicalArticle.cover }
-          : savedArticle;
-      });
+      return mergeCanonicalArticles(savedArticles);
     } catch {
       return INITIAL_ARTICLES;
     }
