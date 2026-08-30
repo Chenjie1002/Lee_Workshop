@@ -15,6 +15,7 @@ import {
   ListTree,
   ChevronRight,
   ChevronLeft,
+  ArrowLeft,
   Eye,
   Type,
   Maximize2,
@@ -34,10 +35,14 @@ import { Article, ModuleCategory, AppLanguage } from '../types';
 import { MarkdownRenderer, HeadingItem } from './MarkdownRenderer';
 import { calculateReadingTime, calculateRemainingReadingTime } from '../utils/readingTime';
 
+export type ArticlePresentation = 'modal' | 'page';
+
 interface ArticleModalProps {
   article: Article | null;
   isOpen: boolean;
   isEditing: boolean;
+  presentation?: ArticlePresentation;
+  returnLabel?: string;
   lang?: AppLanguage;
   isAdmin?: boolean;
   onClose: () => void;
@@ -45,10 +50,15 @@ interface ArticleModalProps {
   onDelete?: (id: string) => void;
 }
 
+const getIsMobileViewport = () =>
+  typeof window !== 'undefined' && !window.matchMedia('(min-width: 768px)').matches;
+
 export const ArticleModal: React.FC<ArticleModalProps> = ({
   article,
   isOpen,
   isEditing: initialIsEditing,
+  presentation = 'modal',
+  returnLabel,
   lang = 'zh',
   isAdmin = false,
   onClose,
@@ -56,14 +66,17 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
   onDelete
 }) => {
   const isZh = lang === 'zh';
+  const isPagePresentation = presentation === 'page';
   const [isEditing, setIsEditing] = useState(initialIsEditing);
   const [copiedShare, setCopiedShare] = useState(false);
   const [copiedExport, setCopiedExport] = useState(false);
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [showTocSidebar, setShowTocSidebar] = useState(true);
+  const [isMobileViewport, setIsMobileViewport] = useState(() => getIsMobileViewport());
+  const [showTocSidebar, setShowTocSidebar] = useState(() => !getIsMobileViewport());
   const [headings, setHeadings] = useState<HeadingItem[]>([]);
   const [activeHeadingId, setActiveHeadingId] = useState<string>('');
+  const [coverLoadFailed, setCoverLoadFailed] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [previewTab, setPreviewTab] = useState<'edit' | 'preview'>('edit');
   const [tocFilter, setTocFilter] = useState('');
@@ -95,6 +108,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
     if (article) {
       setFormData(article);
       setIsEditing(initialIsEditing);
+      setCoverLoadFailed(false);
     } else {
       setFormData({
         id: 'art-' + Date.now(),
@@ -118,15 +132,64 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
     }
   }, [article, initialIsEditing, isOpen]);
 
+  // Keep the reader's TOC mode aligned with the viewport and reset it for every reading-mode open.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    const syncViewport = () => {
+      const isMobile = !mediaQuery.matches;
+      setIsMobileViewport(isMobile);
+
+      if (isOpen && !isEditing && article) {
+        setShowTocSidebar(!isMobile);
+        setTocFilter('');
+      }
+    };
+
+    syncViewport();
+    mediaQuery.addEventListener('change', syncViewport);
+    return () => mediaQuery.removeEventListener('change', syncViewport);
+  }, [article, isEditing, isOpen]);
+
+  // Reading mode owns keyboard dismissal; editing mode deliberately has no
+  // Escape listener so a draft cannot be discarded accidentally.
+  useEffect(() => {
+    if (!isOpen || isEditing || isPagePresentation) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onClose();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, isEditing, isPagePresentation, onClose]);
+
   // ScrollSpy & Progress listener
   useEffect(() => {
+    if (isEditing || typeof window === 'undefined') return;
+
     const container = scrollContainerRef.current;
-    if (!container || isEditing) return;
+    if (!container) return;
 
     const handleScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = container;
-      const totalScroll = scrollHeight - clientHeight;
-      const progress = totalScroll > 0 ? Math.min(100, Math.round((scrollTop / totalScroll) * 100)) : 0;
+      let progress = 0;
+
+      if (isPagePresentation) {
+        const readerRect = container.getBoundingClientRect();
+        const readerTop = readerRect.top + window.scrollY;
+        const readerScrollDistance = Math.max(0, readerRect.height - window.innerHeight);
+        progress = readerScrollDistance > 0
+          ? Math.min(100, Math.max(0, Math.round(((window.scrollY - readerTop) / readerScrollDistance) * 100)))
+          : 0;
+      } else {
+        const { scrollTop, scrollHeight, clientHeight } = container;
+        const totalScroll = scrollHeight - clientHeight;
+        progress = totalScroll > 0 ? Math.min(100, Math.round((scrollTop / totalScroll) * 100)) : 0;
+      }
       setScrollProgress(progress);
 
       // Detect active heading
@@ -140,7 +203,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
 
         for (const el of headingElements) {
           const rect = el.getBoundingClientRect();
-          if (rect.top - containerTop <= 120) {
+          if (isPagePresentation ? rect.top <= 160 : rect.top - containerTop <= 120) {
             currentActive = el.id;
           } else {
             break;
@@ -150,20 +213,63 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
       }
     };
 
+    if (isPagePresentation) {
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      window.addEventListener('resize', handleScroll);
+      handleScroll();
+      return () => {
+        window.removeEventListener('scroll', handleScroll);
+        window.removeEventListener('resize', handleScroll);
+      };
+    }
+
     container.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
     return () => container.removeEventListener('scroll', handleScroll);
-  }, [headings, isEditing]);
+  }, [headings, isEditing, isPagePresentation]);
 
   const handleScrollToHeading = (headingId: string) => {
     const target = document.getElementById(headingId);
-    if (target && scrollContainerRef.current) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const container = scrollContainerRef.current;
+    if (target && isPagePresentation) {
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      setActiveHeadingId(headingId);
+      return;
+    }
+
+    if (target && container) {
+      const mobileToc = isMobileViewport
+        ? document.getElementById('article-detail-toc-mobile')
+        : null;
+
+      if (mobileToc) {
+        const targetRect = target.getBoundingClientRect();
+        const containerRect = container.getBoundingClientRect();
+        const collapsedTargetTop = container.scrollTop
+          + targetRect.top
+          - containerRect.top
+          - mobileToc.getBoundingClientRect().height;
+
+        container.scrollTo({
+          top: Math.max(0, collapsedTargetTop),
+          behavior: 'smooth'
+        });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
       setActiveHeadingId(headingId);
     }
   };
 
   const handleScrollToTop = () => {
+    if (isPagePresentation) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     if (scrollContainerRef.current) {
       scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -235,6 +341,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
       author: formData.author || '工业4.0架构师',
       authorEn: formData.authorEn || 'Indu4 Architect',
       starred: formData.starred || false,
+      cover: formData.cover,
       valueOutcomes: formData.valueOutcomes,
       codeSnippet: formData.codeSnippet
     };
@@ -288,23 +395,38 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
     return headings.filter(h => h.text.toLowerCase().includes(tocFilter.toLowerCase()));
   }, [headings, tocFilter]);
 
+  const handleModalBackdropClick = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!isPagePresentation && !isEditing && event.target === event.currentTarget) {
+      onClose();
+    }
+  };
+
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/70 backdrop-blur-md overflow-hidden animate-fadeIn">
+    <div
+      id={isPagePresentation ? 'article-detail-page' : undefined}
+      data-article-presentation={isPagePresentation ? 'page' : undefined}
+      className={isPagePresentation
+        ? 'w-full'
+        : 'fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/70 backdrop-blur-md overflow-hidden animate-fadeIn'}
+      onClick={isPagePresentation ? undefined : handleModalBackdropClick}
+    >
       <div 
-        id="article-detail-modal"
-        className={`relative w-full ${
-          isFullscreen 
-            ? 'h-[98vh] max-w-[98vw] rounded-xl' 
-            : 'max-w-5xl max-h-[92vh] rounded-2xl'
-        } bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col text-zinc-900 dark:text-zinc-100 transition-all duration-200`}
+        id={isPagePresentation ? undefined : 'article-detail-modal'}
+        className={isPagePresentation
+          ? 'w-full bg-transparent text-zinc-900 dark:text-zinc-100 flex flex-col'
+          : `relative w-full ${
+              isFullscreen
+                ? 'h-[98vh] max-w-[98vw] rounded-xl'
+                : 'max-w-5xl max-h-[92vh] rounded-2xl'
+            } bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden flex flex-col text-zinc-900 dark:text-zinc-100 transition-all duration-200`}
       >
         {/* Top Reading Progress Bar (Sleek, Dynamic, Smooth Feedback) */}
         {!isEditing && (
           <div 
             id="article-reading-progress-track"
-            className="w-full bg-zinc-200/70 dark:bg-zinc-800/80 h-1 sm:h-[4px] shrink-0 overflow-hidden relative border-b border-zinc-200/50 dark:border-zinc-800/60 z-30"
+            className={`w-full bg-zinc-200/70 dark:bg-zinc-800/80 h-1 sm:h-[4px] shrink-0 overflow-hidden relative border-b border-zinc-200/50 dark:border-zinc-800/60 ${isPagePresentation ? '' : 'z-30'}`}
             role="progressbar"
             aria-valuenow={scrollProgress}
             aria-valuemin={0}
@@ -323,7 +445,23 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           </div>
         )}
 
-        {/* Top Modal Header */}
+        {/* Top Modal Header / in-page back bar */}
+        {isPagePresentation ? (
+          <div className="flex items-center justify-between gap-3 border-b border-zinc-200 py-3 dark:border-zinc-800">
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={returnLabel || (isZh ? '返回上一页' : 'Back')}
+              className="inline-flex min-h-11 min-w-[44px] items-center gap-2 rounded-lg px-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 dark:hover:text-white"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span>{returnLabel || (isZh ? '返回上一页' : 'Back')}</span>
+            </button>
+            <span className="min-w-0 truncate text-right text-xs text-zinc-500 dark:text-zinc-400">
+              {catLabel}
+            </span>
+          </div>
+        ) : (
         <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-zinc-50/90 dark:bg-zinc-900/90 border-b border-zinc-200 dark:border-zinc-800 shrink-0 gap-2">
           <div className="flex items-center gap-2 overflow-x-auto no-scrollbar">
             <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800 font-medium whitespace-nowrap">
@@ -489,8 +627,12 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
             {!isEditing && (
               <>
                 <button
+                  type="button"
                   onClick={() => setShowTocSidebar(!showTocSidebar)}
-                  className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
+                  aria-label={showTocSidebar ? (isZh ? '隐藏文章目录' : 'Hide table of contents') : (isZh ? '显示文章目录' : 'Show table of contents')}
+                  aria-expanded={showTocSidebar}
+                  aria-controls="article-detail-toc-desktop"
+                  className={`hidden md:flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors border ${
                     showTocSidebar
                       ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-800'
                       : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700 hover:bg-zinc-200 dark:hover:bg-zinc-700'
@@ -599,13 +741,18 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
             </button>
           </div>
         </div>
+        )}
 
         {/* Modal Main Body: Two Columns (TOC Sidebar + Main Content) */}
-        <div className="flex flex-1 overflow-hidden">
+        <div className={isPagePresentation ? 'w-full' : 'relative flex flex-1 overflow-hidden'}>
           
-          {/* Left TOC Sidebar for Reading Mode */}
-          {!isEditing && showTocSidebar && (
-            <aside className="w-64 sm:w-72 shrink-0 border-r border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 flex flex-col overflow-hidden transition-all duration-200">
+          {/* Desktop TOC Sidebar for Reading Mode */}
+          {!isEditing && !isPagePresentation && !isMobileViewport && showTocSidebar && (
+            <aside
+              id="article-detail-toc-desktop"
+              aria-label={isZh ? '文章自动目录' : 'Table of Contents'}
+              className="relative flex w-64 shrink-0 flex-col overflow-hidden border-r border-zinc-200 bg-zinc-50/70 transition-all duration-200 dark:border-zinc-800 dark:bg-zinc-900/50 sm:w-72"
+            >
               <div className="p-3 border-b border-zinc-200 dark:border-zinc-800/80">
                 <div className="flex items-center justify-between text-xs font-semibold text-zinc-800 dark:text-zinc-200 mb-2">
                   <span className="flex items-center gap-1.5">
@@ -647,6 +794,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                     return (
                       <button
                         key={h.id}
+                        type="button"
                         onClick={() => handleScrollToHeading(h.id)}
                         className={`w-full text-left py-1.5 pr-2 rounded-lg transition-all flex items-start gap-1.5 group ${paddingLeft} ${
                           isActive
@@ -667,6 +815,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               {/* Bottom Quick Tools */}
               <div className="p-2 border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-100/50 dark:bg-zinc-900/80 flex items-center justify-between text-xs text-zinc-500">
                 <button
+                  type="button"
                   onClick={handleScrollToTop}
                   className="flex items-center gap-1 px-2 py-1 rounded hover:bg-zinc-200 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 transition-colors text-[11px]"
                 >
@@ -683,7 +832,9 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
           {/* Right Scrollable Content Container */}
           <div 
             ref={scrollContainerRef}
-            className="flex-1 overflow-y-auto p-4 sm:p-8 text-zinc-800 dark:text-zinc-200 relative scroll-smooth"
+            className={isPagePresentation
+              ? 'min-w-0 w-full overflow-visible text-zinc-800 dark:text-zinc-200 relative'
+              : 'min-w-0 flex-1 overflow-y-auto p-4 sm:p-8 text-zinc-800 dark:text-zinc-200 relative scroll-smooth'}
           >
             {isEditing ? (
               /* Editing Form */
@@ -944,7 +1095,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
               </div>
             ) : (
               /* High-Craft Reading View */
-              <div className="max-w-4xl mx-auto space-y-6">
+              <div className="w-full max-w-[72ch] mx-auto space-y-6">
                 {/* Title Header */}
                 <div>
                   <h1 className="text-xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-white leading-snug">
@@ -986,9 +1137,118 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                   </div>
                 </div>
 
+                {/* Article lead cover */}
+                {formData.cover && !coverLoadFailed && (
+                  <figure className="overflow-hidden rounded-2xl border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 shadow-2xs">
+                    <img
+                      src={formData.cover.src}
+                      alt={isZh ? formData.cover.altZh : formData.cover.altEn}
+                      decoding="async"
+                      className="aspect-video w-full object-cover"
+                      onError={() => setCoverLoadFailed(true)}
+                    />
+                  </figure>
+                )}
+
+                {/* Mobile TOC stays in the reading document flow. */}
+                <section
+                  className="space-y-2 md:hidden"
+                  aria-label={isZh ? '文章目录' : 'Table of Contents'}
+                >
+                  <button
+                    type="button"
+                    onClick={() => setShowTocSidebar(!showTocSidebar)}
+                    aria-expanded={showTocSidebar}
+                    aria-controls="article-detail-toc-mobile"
+                    className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                      showTocSidebar
+                        ? 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-800 dark:bg-blue-950/40 dark:text-blue-300'
+                        : 'border-zinc-200 bg-zinc-50 text-zinc-700 hover:border-blue-200 hover:bg-blue-50/60 dark:border-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-200 dark:hover:border-blue-800 dark:hover:bg-blue-950/30'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <ListTree className="h-4 w-4 shrink-0 text-blue-500" />
+                      <span>{isZh ? '文章目录' : 'Table of Contents'}</span>
+                    </span>
+                    <span className="flex items-center gap-2 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                      <span>{headings.length} {isZh ? '个章节' : 'sections'}</span>
+                      <ChevronRight className={`h-4 w-4 shrink-0 ${showTocSidebar ? 'rotate-90' : ''}`} />
+                    </span>
+                  </button>
+
+                  {showTocSidebar && (
+                    <div
+                      id="article-detail-toc-mobile"
+                      className="w-full rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 dark:border-zinc-700 dark:bg-zinc-900/40"
+                    >
+                      {headings.length > 4 && (
+                        <input
+                          type="text"
+                          value={tocFilter}
+                          onChange={(e) => setTocFilter(e.target.value)}
+                          placeholder={isZh ? "过滤章节目录..." : "Filter sections..."}
+                          aria-label={isZh ? "过滤章节目录" : "Filter sections"}
+                          className="mb-2 w-full rounded-md border border-zinc-200 bg-white px-2.5 py-2 text-sm text-zinc-800 placeholder-zinc-400 focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
+                        />
+                      )}
+
+                      <div className="space-y-1 text-sm font-sans">
+                        {filteredHeadings.length === 0 ? (
+                          <div className="p-3 text-center text-sm text-zinc-400">
+                            {headings.length === 0
+                              ? (isZh ? '正文中暂未检测到标题' : 'No headings detected')
+                              : (isZh ? '无匹配章节' : 'No matching sections')}
+                          </div>
+                        ) : (
+                          filteredHeadings.map((h) => {
+                            const isActive = activeHeadingId === h.id;
+                            const paddingLeft = {
+                              1: 'pl-2 font-semibold',
+                              2: 'pl-3.5 font-medium',
+                              3: 'pl-5 text-zinc-500 dark:text-zinc-400',
+                              4: 'pl-6 text-zinc-400 dark:text-zinc-500 text-xs'
+                            }[h.level as 1 | 2 | 3 | 4] || 'pl-2';
+
+                            return (
+                              <button
+                                key={h.id}
+                                type="button"
+                                onClick={() => {
+                                  handleScrollToHeading(h.id);
+                                  setShowTocSidebar(false);
+                                }}
+                                className={`flex min-h-10 w-full items-start gap-1.5 rounded-lg py-2 pr-2 text-left transition-colors ${paddingLeft} ${
+                                  isActive
+                                    ? 'border-l-2 border-blue-500 bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400'
+                                    : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-100'
+                                }`}
+                              >
+                                <ChevronRight className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${isActive ? 'text-blue-500' : 'opacity-0'}`} />
+                                <span className="line-clamp-2 leading-snug">{h.text}</span>
+                              </button>
+                            );
+                          })
+                        )}
+                      </div>
+
+                      <div className="mt-2 flex items-center justify-between border-t border-zinc-200 pt-2 text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+                        <button
+                          type="button"
+                          onClick={handleScrollToTop}
+                          className="flex min-h-10 items-center gap-1 rounded px-2 text-zinc-600 hover:bg-zinc-200 dark:text-zinc-400 dark:hover:bg-zinc-800"
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                          {isZh ? '回到顶部' : 'Back to Top'}
+                        </button>
+                        <span className="font-mono text-[10px]">{displayReadTime}</span>
+                      </div>
+                    </div>
+                  )}
+                </section>
+
                 {/* Executive Summary */}
                 {displaySummary && (
-                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed font-sans shadow-2xs">
+                  <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/60 border border-zinc-200 dark:border-zinc-700/80 text-sm sm:text-base text-zinc-700 dark:text-zinc-300 leading-[1.8] font-sans shadow-2xs">
                     <strong className="text-zinc-900 dark:text-white font-semibold mr-1.5 flex items-center gap-1.5 mb-1 text-xs">
                       <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                       {isZh ? '摘要导读 Executive Abstract：' : 'Executive Abstract:'}
@@ -1006,7 +1266,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                           <Palette className="w-3.5 h-3.5" />
                           <span>{isZh ? '视觉呈现直观' : 'Visual Aesthetics'}</span>
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
                           {isZh ? formData.valueOutcomes.visualAesthetic : (formData.valueOutcomes.visualAestheticEn || formData.valueOutcomes.visualAesthetic)}
                         </p>
                       </div>
@@ -1017,7 +1277,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                           <Zap className="w-3.5 h-3.5" />
                           <span>{isZh ? '效率飞跃提速' : 'Efficiency Gains'}</span>
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
                           {isZh ? formData.valueOutcomes.efficiencyGain : (formData.valueOutcomes.efficiencyGainEn || formData.valueOutcomes.efficiencyGain)}
                         </p>
                       </div>
@@ -1028,7 +1288,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                           <ShieldCheck className="w-3.5 h-3.5" />
                           <span>{isZh ? '规范管理质量' : 'Standards & Rigor'}</span>
                         </div>
-                        <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
                           {isZh ? formData.valueOutcomes.managementRigor : (formData.valueOutcomes.managementRigorEn || formData.valueOutcomes.managementRigor)}
                         </p>
                       </div>
@@ -1054,7 +1314,7 @@ export const ArticleModal: React.FC<ArticleModalProps> = ({
                 <div className="pt-2">
                   <MarkdownRenderer
                     content={displayContent}
-                    onHeadingsExtracted={(extracted) => setHeadings(extracted)}
+                    onHeadingsExtracted={setHeadings}
                     fontSize={fontSize}
                   />
                 </div>

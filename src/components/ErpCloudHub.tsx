@@ -155,10 +155,10 @@ export const ErpCloudHub: React.FC<ErpCloudHubProps> = ({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Layer 1: Enterprise Cloud L5 */}
+          {/* Non-numbered extension: Industrial Cloud & Enterprise AI */}
           <div className="p-4 rounded-xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-700 space-y-2">
             <div className="flex items-center justify-between text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400">
-              <span>Level 5: 集团云 / ERP</span>
+              <span>非编号扩展：工业云与企业级 AI</span>
               <Cloud className="w-4 h-4" />
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">
@@ -169,10 +169,10 @@ export const ErpCloudHub: React.FC<ErpCloudHubProps> = ({
             </div>
           </div>
 
-          {/* Layer 2: Industrial DMZ L3.5 */}
+          {/* Network zone: Industrial DMZ */}
           <div className="p-4 rounded-xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 space-y-2">
             <div className="flex items-center justify-between text-xs font-mono font-bold text-amber-600 dark:text-amber-400">
-              <span>Level 3.5: 工业安全 DMZ 隔离区</span>
+              <span>网络分区：工业安全 DMZ 隔离区</span>
               <Lock className="w-4 h-4" />
             </div>
             <p className="text-xs text-zinc-600 dark:text-zinc-400">

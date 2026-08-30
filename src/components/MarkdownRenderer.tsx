@@ -336,7 +336,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
         } else {
           // Standard Blockquote
           blocks.push(
-            <blockquote key={`quote-${i}`} className="pl-4 py-2 border-l-3 border-blue-500/70 dark:border-blue-400 bg-blue-50/40 dark:bg-blue-950/20 rounded-r-lg my-4 text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 italic">
+            <blockquote key={`quote-${i}`} className="pl-4 py-2 border-l-3 border-blue-500/70 dark:border-blue-400 bg-blue-50/40 dark:bg-blue-950/20 rounded-r-lg my-5 text-zinc-700 dark:text-zinc-300 italic">
               {quoteLines.map((ql, qidx) => (
                 <p key={qidx} className={qidx > 0 ? 'mt-1.5' : ''}>
                   {renderInlineFormatted(ql)}
@@ -387,7 +387,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
 
         if (isOrdered) {
           blocks.push(
-            <ol key={`list-${i}`} className="space-y-1.5 my-3 pl-5 list-decimal text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed">
+            <ol key={`list-${i}`} className="space-y-2 my-4 pl-5 list-decimal text-zinc-700 dark:text-zinc-300">
               {listItems.map((item, idx) => (
                 <li key={idx} className="pl-1">
                   {renderInlineFormatted(item.text)}
@@ -397,7 +397,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
           );
         } else {
           blocks.push(
-            <ul key={`list-${i}`} className="space-y-1.5 my-3 pl-5 list-disc text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed marker:text-blue-500 dark:marker:text-blue-400">
+            <ul key={`list-${i}`} className="space-y-2 my-4 pl-5 list-disc text-zinc-700 dark:text-zinc-300 marker:text-blue-500 dark:marker:text-blue-400">
               {listItems.map((item, idx) => (
                 <li key={idx} className="pl-1">
                   {renderInlineFormatted(item.text)}
@@ -434,7 +434,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
       }
 
       blocks.push(
-        <p key={`p-${i}`} className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed my-3 font-sans">
+        <p key={`p-${i}`} className="text-zinc-700 dark:text-zinc-300 my-4 font-sans">
           {renderInlineFormatted(pLines.join(' '))}
         </p>
       );
@@ -444,9 +444,9 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({
   };
 
   const fontSizeClass = {
-    sm: 'text-xs',
-    base: 'text-xs sm:text-sm',
-    lg: 'text-sm sm:text-base'
+    sm: 'text-base leading-[1.8]',
+    base: 'text-base sm:text-[17px] leading-[1.8]',
+    lg: 'text-[17px] sm:text-lg leading-[1.8]'
   }[fontSize];
 
   return (
@@ -637,7 +637,7 @@ const CalloutBlock: React.FC<{
           {config.titleZh}
         </span>
       </div>
-      <div className="space-y-1 text-xs sm:text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+      <div className="space-y-2 leading-[1.8] text-zinc-700 dark:text-zinc-300">
         {lines.map((l, lidx) => (
           <p key={lidx}>{renderInlineFormatted(l)}</p>
         ))}

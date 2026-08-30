@@ -19,6 +19,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     letter-spacing: -0.01em;
+    overflow-x: clip;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
@@ -32,6 +33,16 @@
     background-color: #09090b;
     color: #f4f4f5;
   }
+}
+
+html,
+body,
+#root {
+  min-width: 0;
+}
+
+.markdown-body {
+  overflow-wrap: anywhere;
 }
 
 /* Clean minimal scrollbar */

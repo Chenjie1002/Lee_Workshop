@@ -121,12 +121,12 @@ export const NavigationDirectory: React.FC<NavigationDirectoryProps> = ({
             </span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-            {isZh ? '工业自动化、协议工具与嵌入式常用网站导航' : 'Industrial Automation & Development Bookmarks'}
+            {isZh ? '常用在线工具与研发资源' : 'Online Tools & Engineering Resources'}
           </h1>
           <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {isZh 
-              ? '精选西门子/倍福官网、OPC UA 官方规范、时序数据库、开源硬件 EDA 与 ISA 国际标准。快速定位工控工程师的日常利器。'
-              : 'Curated index of PLC documentation, OPC UA standards, IIoT time-series engines, EDA portals, and ISA standards.'}
+              ? '这里聚合可直接访问的在线工具、官方文档、标准规范与工程研发资源；资料页会保留其参考性质，不会被统称为交互工具。'
+              : 'An index of web tools, official documentation, standards, and engineering resources; reference pages remain clearly identified rather than being presented as interactive tools.'}
           </p>
         </div>
 
@@ -195,13 +195,14 @@ export const NavigationDirectory: React.FC<NavigationDirectoryProps> = ({
                   <div className="flex items-center gap-1.5">
                     {b.isPopular && (
                       <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-800">
-                        常用推荐
+                        {isZh ? '常用推荐' : 'Recommended'}
                       </span>
                     )}
                     <button
                       onClick={() => onDeleteBookmark(b.id)}
                       className="text-zinc-400 hover:text-rose-500 opacity-0 group-hover:opacity-100 transition-opacity p-1"
-                      title="删除网址"
+                      title={isZh ? '删除网址' : 'Delete link'}
+                      aria-label={isZh ? '删除网址' : 'Delete link'}
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -233,7 +234,7 @@ export const NavigationDirectory: React.FC<NavigationDirectoryProps> = ({
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline shrink-0"
                 >
-                  <span>直达网站</span>
+                  <span>{isZh ? '直达网站' : 'Visit site'}</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>

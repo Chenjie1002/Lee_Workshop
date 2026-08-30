@@ -48,7 +48,7 @@ export const MesAiInsights: React.FC<MesAiInsightsProps> = ({
     scenarioName: '新能源电池模组注塑模具过热与缺陷根因预测',
     level1_data: '通过 S7-1500 + 自研 ThermoMod-8 板卡采集 8 通道模温与注塑压力曲线 (采样率 50ms)。',
     level2_edge: '在边缘网关进行温度梯度微积分计算与特征提取，经由 OPC UA Sparkplug B 上报。',
-    level3_mes: 'MES 实时将模温偏差与当前工单批次绑定；当预测温度超出 3σ 时，自动触发停机联锁并派发维护工单。',
+    level3_mes: 'MES 实时将模温偏差与当前工单批次绑定；当预测温度超出 3σ 时，发出受控停机请求并派发维护工单，实际联锁由控制/安全系统执行。',
     level4_ai: '采用 LightGBM 异常时序回归 + LLM 故障知识库 RAG，自动输出《模温异常分析报告》及维修 SOP。',
     roiExpectation: '模具寿命延长 22%，废品率从 1.8% 压降至 0.28%，年节约损耗 80+ 万元。'
   });
@@ -82,10 +82,10 @@ export const MesAiInsights: React.FC<MesAiInsightsProps> = ({
     setTimeout(() => {
       setGeneratedSolution({
         scenarioName: text,
-        level1_data: `【底层采集 L0/L1】：采用 PLC 实时采集设备 ${text} 相关的核心物理量（包括压力、电流波形、脉冲计数），通过 SCL 高频中断实现 10ms 环形缓存。`,
-        level2_edge: `【边缘与SCADA L2】：边缘网关执行 FFT 快速傅里叶变换提取谐波能量，通过 OPC UA / MQTT Sparkplug 格式发布至时序存储。`,
+        level1_data: `【现场感知与控制（Level 0–2）】：采用 PLC 实时采集设备 ${text} 相关的核心物理量（包括压力、电流波形、脉冲计数），通过 SCL 高频中断实现 10ms 环形缓存。`,
+        level2_edge: `【边缘智能与 SCADA（按功能落在 Level 2 或 Level 3）】：边缘网关执行 FFT 快速傅里叶变换提取谐波能量，通过 OPC UA / MQTT Sparkplug 格式发布至时序存储。`,
         level3_mes: `【MES 运营层 L3】：MES 调度引擎将工艺参数与工单 (Work Order) 精准对齐，建立数字物料批次身份证 (Lot Genealogy)，异常时自动闭环调度。`,
-        level4_ai: `【AI 智能大脑 L4】：部署基于工业大模型 + RAG 知识图谱的专家诊断智能体，5秒内完成多维报警时序根因排查 (RCA)，并生成维修指引。`,
+        level4_ai: `【工业云与企业级 AI（非编号扩展平面）】：部署基于工业大模型 + RAG 知识图谱的专家诊断智能体，5秒内完成多维报警时序根因排查 (RCA)，并生成维修指引。`,
         roiExpectation: `综合设备综合效率 OEE 提升 8~12%，突发非计划停机减少 40% 以上。`
       });
       setIsGenerating(false);
@@ -107,7 +107,7 @@ export const MesAiInsights: React.FC<MesAiInsightsProps> = ({
             </h1>
           </div>
           <p className="text-xs text-[#86868b] max-w-2xl leading-relaxed">
-            立足 ISA-95 标准五层架构，探讨传统 MES 痛点演进，并迎合大模型与机器学习浪潮，打造 AI 赋能的现代智能制造闭环
+            以 ISA-95 Level 0–4 为基准，并把 AI 作为跨层扩展平面，探讨传统 MES 痛点演进与现代智能制造闭环
           </p>
         </div>
 
@@ -326,7 +326,7 @@ export const MesAiInsights: React.FC<MesAiInsightsProps> = ({
               </div>
 
               <p className="text-xs text-[#86868b]">
-                输入或选择一个制造业实际痛点，自动生成贯通 L0~L4 的全栈工业 4.0 解决方案架构
+                输入或选择一个制造业实际痛点，自动生成贯通 ISA-95 Level 0–4 与 AI 扩展平面的解决方案架构
               </p>
 
               {/* Presets */}
@@ -412,14 +412,14 @@ export const MesAiInsights: React.FC<MesAiInsightsProps> = ({
                   <div className="space-y-3 text-xs leading-relaxed">
                     <div className="p-3.5 rounded-2xl bg-[#161617] border border-white/5 text-[#d2d2d7]">
                       <span className="text-[#64d2ff] font-semibold block mb-1">
-                        🔹 1. 设备与底层采集层 (L0/L1)
+                        🔹 1. 设备与现场采集层 (Level 0–2)
                       </span>
                       {generatedSolution.level1_data}
                     </div>
 
                     <div className="p-3.5 rounded-2xl bg-[#161617] border border-white/5 text-[#d2d2d7]">
                       <span className="text-[#30d158] font-semibold block mb-1">
-                        🔹 2. 边缘网关与时序特征提取 (L2)
+                        🔹 2. 边缘智能与 SCADA（功能边界 Level 2/3）
                       </span>
                       {generatedSolution.level2_edge}
                     </div>
@@ -433,7 +433,7 @@ export const MesAiInsights: React.FC<MesAiInsightsProps> = ({
 
                     <div className="p-3.5 rounded-2xl bg-[#161617] border border-white/5 text-[#d2d2d7]">
                       <span className="text-[#ff375f] font-semibold block mb-1">
-                        🔹 4. 工业大模型 / 预测算法决策 (L4+)
+                        🔹 4. 工业云与企业级 AI（非编号扩展平面）
                       </span>
                       {generatedSolution.level4_ai}
                     </div>

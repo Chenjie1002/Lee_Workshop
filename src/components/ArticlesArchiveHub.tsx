@@ -49,7 +49,7 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
   const [valueFilter, setValueFilter] = useState<'all' | 'visual' | 'efficiency' | 'management' | 'starred'>('all');
 
   const categories: { id: string; labelZh: string; labelEn: string }[] = [
-    { id: 'all', labelZh: '全部手记与实战成果', labelEn: 'All Notes & Archive' },
+    { id: 'all', labelZh: '全部开发日记', labelEn: "All Dev Journal Entries" },
     { id: 'edge_ai', labelZh: '⚡ 边缘计算 (ST/NXP/ESP32)', labelEn: '⚡ Edge Computing' },
     { id: 'productivity_ai', labelZh: '✨ 办公与日常 AI 提效', labelEn: '✨ Office AI' },
     { id: 'plc', labelZh: '⚙️ PLC & Openness 自动化', labelEn: '⚙️ PLC Openness' },
@@ -101,17 +101,17 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
         <div className="space-y-3 max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-300">
             <FileText className="w-3.5 h-3.5 text-blue-500" />
-            <span>{isZh ? '技术手记与工程实战归档 // 知识沉淀库' : 'TECHNICAL RECORDS & ENGINEERING ARCHIVE'}</span>
+            <span>{isZh ? 'LEE的开发日记 // 工程知识沉淀' : "Lee's Dev Journal // Engineering Notes"}</span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-white">
-            {isZh ? '精选与最新工程技术记录' : 'Featured & Recent Engineering Records'}
+            {isZh ? 'LEE的开发日记' : "Lee's Dev Journal"}
           </h1>
 
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
             {isZh 
-              ? '涵盖 SCL 自动生成源码、硬件电路拓扑、ISA-95 实施案例与虚拟调试机理。每篇技术记录均围绕视觉美观、效率提升与管理规范三重维度深度展开。'
-              : 'Deep engineering insights covering SCL code generation, hardware schematics, ISA-95 architecture, and virtual commissioning.'}
+              ? '按主题整理 SCL 自动生成源码、硬件电路拓扑、ISA-95 实施案例与虚拟调试机理。每篇开发记录均保留可复用的工程上下文。'
+              : 'A focused journal of SCL generation, hardware topology, ISA-95 implementation, and virtual commissioning notes with their engineering context.'}
           </p>
         </div>
 
@@ -127,7 +127,7 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
-              <span>{isZh ? '手记列表' : 'Grid'}</span>
+              <span>{isZh ? '开发记录' : 'Journal'}</span>
             </button>
             <button
               onClick={() => setViewMode('dashboard')}
@@ -174,7 +174,7 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           
           {/* Domain Category Pills */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+          <div className="min-w-0 flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
             {categories.map((cat) => {
               const isSelected = selectedCategory === cat.id;
               const count = cat.id === 'all' 
@@ -203,20 +203,20 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
           </div>
 
           {/* Search Box */}
-          <div className="relative w-full lg:w-72">
+          <div className="relative w-full min-w-0 lg:w-72">
             <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={isZh ? '按关键词、SCL代码、标签检索...' : 'Search records by keyword, tag...'}
-              className="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-1 focus:ring-blue-500"
             />
           </div>
         </div>
 
         {/* Secondary Dimension Filters: Triad Value Focus */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+        <div className="flex flex-wrap items-center gap-2 pt-1 text-sm">
           <span className="text-zinc-500 dark:text-zinc-400 font-medium flex items-center gap-1">
             <Filter className="w-3.5 h-3.5" />
             <span>{isZh ? '价值赋能筛选：' : 'Value Dimension:'}</span>
@@ -292,7 +292,7 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
             <div className="text-sm font-semibold text-zinc-700 dark:text-zinc-300">
               {isZh ? '未找到符合条件的工程记录' : 'No engineering records found'}
             </div>
-            <p className="text-xs text-zinc-500">
+            <p className="text-sm text-zinc-500">
               {isZh ? '请尝试切换分类标签、清除检索词或点击右上角撰写新记录。' : 'Try clearing filters or click Write New Record above.'}
             </p>
           </div>
@@ -309,8 +309,31 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
                 <div
                   key={art.id}
                   onClick={() => onOpenArticle(art)}
-                  className="p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 hover:border-blue-400/90 dark:hover:border-blue-500/80 shadow-2xs hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/15 hover:-translate-y-1.5 hover:ring-1 hover:ring-blue-400/30 transition-all duration-300 cursor-pointer space-y-4 group flex flex-col justify-between"
+                  className="min-w-0 p-6 rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 hover:border-blue-400/90 dark:hover:border-blue-500/80 shadow-2xs hover:shadow-xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/15 hover:-translate-y-1.5 hover:ring-1 hover:ring-blue-400/30 transition-all duration-300 cursor-pointer space-y-5 group flex flex-col justify-between"
                 >
+                  {/* Stable cover frame; failed or missing assets fall back without a broken image. */}
+                  <div className="-mx-6 -mt-6 aspect-video overflow-hidden rounded-t-3xl bg-zinc-100 dark:bg-zinc-800">
+                    {art.cover && (
+                      <img
+                        src={art.cover.src}
+                        alt={isZh ? art.cover.altZh : art.cover.altEn}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                        onError={(event) => {
+                          event.currentTarget.classList.add('hidden');
+                          event.currentTarget.nextElementSibling?.classList.remove('hidden');
+                        }}
+                      />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className={`${art.cover ? 'hidden ' : ''}flex h-full w-full items-center justify-center bg-gradient-to-br from-zinc-200 via-zinc-100 to-blue-100 dark:from-zinc-800 dark:via-zinc-900 dark:to-blue-950/60`}
+                    >
+                      <div className="h-16 w-24 rounded-xl border border-white/70 bg-white/40 shadow-inner dark:border-zinc-700 dark:bg-zinc-800/70" />
+                    </div>
+                  </div>
+
                   <div className="space-y-3">
                     
                     {/* Header meta */}
@@ -338,7 +361,7 @@ export const ArticlesArchiveHub: React.FC<ArticlesArchiveHubProps> = ({
                       <h3 className="text-base sm:text-lg font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
                         {articleTitle}
                       </h3>
-                      <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed mt-2 font-sans">
+                      <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3 leading-relaxed mt-2 font-sans">
                         {articleSummary}
                       </p>
                     </div>

@@ -26,6 +26,11 @@ export const INITIAL_ARTICLES: Article[] = [
     author: 'Lee',
     authorEn: 'Lee',
     starred: true,
+    cover: {
+      src: '/images/article-covers/prod-ai-1.webp',
+      altZh: '电子表格数据转为响应式报告卡片的编辑工作台',
+      altEn: 'An editorial workspace turning spreadsheet data into responsive report cards'
+    },
     valueOutcomes: {
       visualAesthetic: '告别死板黑白表格，自动生成卡片流、高亮 badge 与自适应移动端排版',
       visualAestheticEn: 'Replaces raw boring spreadsheets with responsive cards, badges and sleek dark/light layout',
@@ -137,6 +142,11 @@ By prompting LLMs to convert Markdown tables into single-file responsive HTML wi
     author: 'Lee',
     authorEn: 'Lee',
     starred: true,
+    cover: {
+      src: '/images/article-covers/prod-ai-2.webp',
+      altZh: '业务数据汇入多层动态图表看板的抽象构图',
+      altEn: 'An abstract composition of business data flowing into layered dashboard charts'
+    },
     valueOutcomes: {
       visualAesthetic: '动态折线图、平滑面积图、雷达多维评估与暗黑科技风配色',
       visualAestheticEn: 'Smooth area charts, interactive radar graphs and dark cyber aesthetic',
@@ -206,6 +216,11 @@ Converting Excel data into rich KPI counters, smooth area trends, and breakdown 
     author: 'Lee',
     authorEn: 'Lee',
     starred: true,
+    cover: {
+      src: '/images/article-covers/edge-st-1.webp',
+      altZh: '微控制器、振动传感器与神经网络信号路径的工业构图',
+      altEn: 'An industrial composition of a microcontroller, vibration sensor and neural signal paths'
+    },
     valueOutcomes: {
       visualAesthetic: 'Cube.AI 自动生成模型 Flash/RAM 占用饼图与逐层耗时分析报表',
       visualAestheticEn: 'Visual model memory footprint breakdown and layer-by-layer latency profiling',
@@ -282,6 +297,11 @@ Quantization, C code generation with CMSIS-NN acceleration, and embedding into F
     author: 'Lee',
     authorEn: 'Lee',
     starred: true,
+    cover: {
+      src: '/images/article-covers/edge-st-2.webp',
+      altZh: '电机轴承与振动传感器周围的异常波形构图',
+      altEn: 'A motor bearing and vibration sensor surrounded by anomaly waveform traces'
+    },
     valueOutcomes: {
       visualAesthetic: '上位机实时展现 0~100% 相似度置信度雷达图与异常漂移曲线',
       visualAestheticEn: 'Visual confidence radar and live anomaly drift curves',
@@ -323,6 +343,11 @@ Addressing the chronic scarcity of industrial fault data through unsupervised on
     author: 'Lee',
     authorEn: 'Lee',
     starred: true,
+    cover: {
+      src: '/images/article-covers/it-llm-1.webp',
+      altZh: '本地计算工作站与分层模型数据块相连的构图',
+      altEn: 'A local computing workstation connected to layered model data blocks'
+    },
     valueOutcomes: {
       visualAesthetic: '终端流式打字机响应、WebUI 极简问答界面与 GPU 显存占用实时仪表',
       visualAestheticEn: 'Streaming markdown responses and live VRAM consumption monitoring',
@@ -382,6 +407,11 @@ Explaining how 4-bit GGUF and AWQ compress 7B/14B/32B models into consumer-grade
     author: 'Lee',
     authorEn: 'Lee',
     starred: false,
+    cover: {
+      src: '/images/article-covers/it-llm-2.webp',
+      altZh: '模型、检索知识库与端侧设备组成的分层网络',
+      altEn: 'A layered network connecting a model, retrieval library and edge device'
+    },
     valueOutcomes: {
       visualAesthetic: '结构化概念对比矩阵与技术演进坐标轴',
       visualAestheticEn: 'Structured comparison matrix and technology evolution timeline',
@@ -419,6 +449,11 @@ Explaining how 4-bit GGUF and AWQ compress 7B/14B/32B models into consumer-grade
     author: 'Lee',
     authorEn: 'Lee',
     starred: true,
+    cover: {
+      src: '/images/article-covers/plc-1.webp',
+      altZh: 'PLC 工程模块沿自动化代码生成路径连接的工业构图',
+      altEn: 'PLC engineering modules connected along an automated code-generation path'
+    },
     valueOutcomes: {
       visualAesthetic: '标准化 FB 模块拓扑与清晰的代码缩进，一键生成可视化调用结构图',
       visualAestheticEn: 'Standardized FB topology with clean code indentation and visual call trees',
@@ -581,6 +616,11 @@ END_FUNCTION_BLOCK`
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: true,
+    cover: {
+      src: '/images/article-covers/plc-2.webp',
+      altZh: '版本化控制源模块沿仓库分支图流动的构图',
+      altEn: 'Versioned control-source modules flowing through a repository branch graph'
+    },
     valueOutcomes: {
       visualAesthetic: 'Web 端行级代码 Diff 对比高亮与树形分支版本可视化图谱',
       visualAestheticEn: 'Web-based line-by-line Diff highlighting and tree branch visualization',
@@ -664,6 +704,11 @@ We establish the following automated pipeline:
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: true,
+    cover: {
+      src: '/images/article-covers/scada-1.webp',
+      altZh: '工业传感器数据经边缘网关流入时序存储的构图',
+      altEn: 'Industrial sensor data flowing through an edge gateway into time-series storage'
+    },
     valueOutcomes: {
       visualAesthetic: '现代化深色高对比度动态 P&ID 流程图与毫秒级时序平滑波形曲线',
       visualAestheticEn: 'High-contrast dynamic P&ID schematics and smooth millisecond telemetry curves',
@@ -735,6 +780,11 @@ Shopfloor environments feature diverse heterogeneous fieldbuses, microsecond sam
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: true,
+    cover: {
+      src: '/images/article-covers/dt-1.webp',
+      altZh: '机械单元与半透明物理包络相互映射的数字孪生构图',
+      altEn: 'A mechanical cell mirrored by translucent physical envelopes in a digital twin'
+    },
     valueOutcomes: {
       visualAesthetic: '高保真 3D 机械运动机构动力学仿真与传感器红外光束交互动效',
       visualAestheticEn: 'Photorealistic 3D kinematics simulation with physics sensor interactive dynamics',
@@ -806,6 +856,11 @@ Virtual Commissioning represents the most immediate ROI driver:
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: false,
+    cover: {
+      src: '/images/article-covers/dt-2.webp',
+      altZh: '虚拟输送线、气缸与同步控制信号组成的调试构图',
+      altEn: 'A virtual conveyor, cylinder and synchronized control signals in a commissioning scene'
+    },
     valueOutcomes: {
       visualAesthetic: 'NX MCD 机电 3D 骨骼关节与 TIA Portal 变量动态绑定高亮',
       visualAestheticEn: 'NX MCD mechatronic 3D kinematic joints mapped with live TIA Portal tag highlights',
@@ -849,6 +904,11 @@ Virtual Commissioning represents the most immediate ROI driver:
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: true,
+    cover: {
+      src: '/images/article-covers/erp-1.webp',
+      altZh: '企业计划层与制造执行流相连的业务协同构图',
+      altEn: 'Enterprise planning layers connected to a manufacturing execution flow'
+    },
     valueOutcomes: {
       visualAesthetic: '实时产供销一体化甘特图看板与跨网段安全流量状态大屏',
       visualAestheticEn: 'Real-time sales-to-manufacturing Gantt charts and DMZ security traffic dashboards',
@@ -910,6 +970,11 @@ Without MES, ERP operates blind to shopfloor realities; without ERP, MES lacks s
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: true,
+    cover: {
+      src: '/images/article-covers/erp-2.webp',
+      altZh: '边缘网关与分层工业网络安全边界的构图',
+      altEn: 'An edge gateway positioned between layered industrial network security zones'
+    },
     valueOutcomes: {
       visualAesthetic: '符合 Purdue 模型的工业网络拓扑拓扑拓扑拓扑拓扑拓扑拓扑层级态势感知大屏',
       visualAestheticEn: 'Purdue model cyber posture dashboard with live DMZ boundary traffic visualization',
@@ -924,25 +989,25 @@ Without MES, ERP operates blind to shopfloor realities; without ERP, MES lacks s
 将 PLC 直连公网是绝对的灾难（随时面临勒索病毒、工控震网攻击）。工业上云必须严格遵循 **IEC 62443** 标准与 Purdue 普渡模型：
 
 \`\`\`
-[企业公有云 / 私有云 (L5)] - 集团经营看板、ERP、AI 跨厂区大模型训练
+[工业云与企业级 AI（非编号扩展平面）] - 集团经营看板、ERP、AI 跨厂区大模型训练
              │ (HTTPS / TLS 加密双向认证)
-[工业安全 DMZ 隔离区 (L3.5)] - 双宿主反向代理、OPC UA 聚合网关、只读时序转发
+[工业安全 DMZ 网络分区] - 双宿主反向代理、OPC UA 聚合网关、只读时序转发
              │ (单向防火墙策略，严禁从外向内直接穿透)
 [厂区制造运营层 (L3)] - 厂级 MES、SCADA 服务器、历史数据库
              │ (内部千兆工业以太网)
-[现场控制与感知层 (L0-L2)] - PLC、变频器、传感器、机器视觉 (绝不连外网)
+[感知、控制与监督层 (ISA-95 Level 0–2)] - PLC、变频器、传感器、机器视觉 (绝不连外网)
 \`\`\`
 
 ### 2. 边缘与云端协同 (Edge-Cloud Collaboration)
-- **边缘端 (Edge)**：负责 1ms~100ms 的硬实时控制、高频异常捕获、FFT 频谱清洗，具备断网续传缓存。
+- **边缘端 (Edge)**：负责协议适配、短时缓冲、特征预处理和低延迟分析；涉及确定性控制或安全功能时，责任仍由适当的控制/安全系统承担。
 - **云端 (Cloud)**：负责海量冷热数据湖存储、多工厂横向对标、供应链协同与复杂 AI 模型离线训练。`,
     contentEn: `### 1. Industrial Cloud Connectivity: IEC 62443 & OT Cybersecurity
 Directly exposing PLCs to the Internet is disastrous. Enterprise IIoT integration must strictly adhere to **IEC 62443** and the Purdue Enterprise Reference Architecture:
 
 \`\`\`
-[Enterprise Cloud / Hybrid Lakehouse (Level 5)] - Group Analytics, AI Models
+[Industrial Cloud / Enterprise AI (non-numbered extension plane)] - Group Analytics, AI Models
              │ (mTLS / Encrypted Reverse Tunnel)
-[Industrial DMZ Security Zone (Level 3.5)] - Dual-Homed Gateways, Read-Only Historian
+[Industrial DMZ Network Zone] - Dual-Homed Gateways, Read-Only Historian
              │ (Stateful Firewall, Strict Inbound Blocking)
 [Manufacturing Operations Zone (Level 3)] - Site MES, SCADA Servers
              │ (Isolated Industrial LAN)
@@ -950,7 +1015,7 @@ Directly exposing PLCs to the Internet is disastrous. Enterprise IIoT integratio
 \`\`\`
 
 ### 2. Edge-Cloud Division of Labor
-- **Edge Layer**: Executes sub-100ms real-time control, high-speed FFT vibration filtering, and store-and-forward caching during network drops.
+- **Edge Layer**: Handles protocol adaptation, short buffering, feature preprocessing, and low-latency analytics; deterministic control and safety functions remain with the appropriate control or safety system.
 - **Cloud Layer**: Manages multi-plant historical lakehouses, cross-factory benchmarking, supply-chain orchestration, and global AI training.`
   },
 
@@ -969,6 +1034,11 @@ Directly exposing PLCs to the Internet is disastrous. Enterprise IIoT integratio
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: true,
+    cover: {
+      src: '/images/article-covers/mes-1.webp',
+      altZh: '制造工件沿追溯与质量流程连接的车间构图',
+      altEn: 'Manufacturing workpieces connected through a traceability and quality flow'
+    },
     valueOutcomes: {
       visualAesthetic: '单件产品数字出生证明履历穿透图与实时 SPC 正态分布质量看板',
       visualAestheticEn: 'Piece-level genealogy birth certificate charts and real-time SPC quality distribution',
@@ -1054,6 +1124,11 @@ $$\\text{Availability} = \\frac{T_{\\text{operating}}}{T_{\\text{planned}}}, \\q
     author: '工业4.0架构师',
     authorEn: 'Indu4 Architect',
     starred: true,
+    cover: {
+      src: '/images/article-covers/hw-art-1.webp',
+      altZh: '带隔离信号路径的多层热电偶采集板卡构图',
+      altEn: 'A layered thermocouple acquisition board with isolated signal paths'
+    },
     valueOutcomes: {
       visualAesthetic: '严谨的 4 层沉金 PCB 3D 走线丝印与实时 8 通道温度采集波形',
       visualAestheticEn: 'High-precision 4-layer 3D PCB layout and real-time 8-channel temperature curves',
@@ -1139,6 +1214,226 @@ float MAX31855_ReadTemperature(uint8_t channelIndex) {
     return tempRaw * 0.25f;
 }
 \`\`\``
+  },
+  {
+    id: 'hw-art-2',
+    title: '我做了一个可以用手机控制的直流电机驱动器',
+    titleEn: 'I Built a Phone-Controlled Brushed DC Motor Driver',
+    category: 'embedded',
+    categoryEn: 'Embedded Hardware & Motor Control',
+    tags: ['ESP32-S3', '有刷直流电机', 'BLE', '电机驱动', 'INA226', '霍尔采集'],
+    tagsEn: ['ESP32-S3', 'Brushed DC Motor', 'BLE', 'Motor Driver', 'INA226', 'Hall Sensing'],
+    date: '2026-08-30',
+    readTime: '12 min',
+    readTimeEn: '12 min read',
+    author: '我',
+    authorEn: 'I',
+    starred: false,
+    valueOutcomes: {
+      visualAesthetic: '同一移动界面同时呈现母线电压、电流、功率、霍尔脉冲和趋势曲线。',
+      visualAestheticEn: 'One mobile interface presents bus voltage, current, power, Hall pulses, and trend curves together.',
+      efficiencyGain: 'BLE 让手机可以在不切换到设备热点的情况下完成本地控制与状态观察。',
+      efficiencyGainEn: 'BLE allows local control and observation without switching the phone to a device hotspot.',
+      managementRigor: '正文明确区分当前实现、样机观察和后续计划，方便复核事实边界。',
+      managementRigorEn: 'The record separates current implementation, prototype observations, and future plans for review.'
+    },
+    summary: '我记录一套有刷直流电机控制样机：手机通过微信小程序和 BLE 完成启停、调速与状态查看，控制板同步采集电气量和霍尔脉冲。文章把已实现功能、联调观察和后续设想分开说明。',
+    summaryEn: 'A first-person record of a brushed DC motor prototype: a WeChat mini program uses BLE for start, stop, speed adjustment, and status viewing while the controller acquires electrical values and Hall pulses. Implemented behavior, observations, and future ideas are kept separate.',
+    content: `### 这是什么？
+
+这是我制作的一套有刷直流电机控制系统。它把电机驱动电路、ESP32-S3 控制器和微信小程序连接在一起：手机负责操作和查看状态，控制板负责接收指令、驱动电机并采集运行数据。
+
+### 它实现了什么？
+
+当前样机可以完成电机启停、PWM 调速、正反转切换，以及母线电压、电流、功率和霍尔脉冲数据采集。运行数据通过 BLE 发送到微信小程序，并以数字和实时曲线显示。
+
+### 它用起来方便吗？
+
+使用时不需要连接设备创建的 Wi-Fi 热点，也不需要输入 IP 地址。给设备供电后，在微信小程序中选择并连接对应的 BLE 设备，就能在同一页面完成控制和状态查看。实际连接速度和通信延迟会受到手机型号、系统状态及现场无线环境影响，因此这里不承诺固定连接时间或绝对延迟。
+
+### 实际使用过程
+
+我本次测试的流程是：
+
+1. 给控制板和电机样机供电。
+2. 打开微信小程序，扫描并选择对应的 BLE 设备。
+3. 连接成功后设置方向和 PWM 输出。
+4. 启动电机，观察电压、电流、功率、霍尔脉冲和趋势曲线。
+5. 完成本次观察后停止电机，并断开电源。
+
+这是原型测试，不是可直接用于生产现场的安全结论。接线或改线前需要断开电源，测试时使用限流电源和合适的负载，并根据电机、功率级和现场防护条件安排操作。
+
+### 系统由哪些部分组成
+
+先用比较直白的方式说明各部分职责：
+
+- ESP32-S3 是控制板上的协调者，接收手机命令，安排 PWM 和数据采集，并把状态通过 BLE 发回手机。
+- H 桥和功率级负责把控制信号变成电机两端的电流方向与输出。当前样机使用 IR2104 栅极驱动器和 MOSFET 功率器件，正反转时会插入短暂的中性区。
+- INA226 像一只放在电源通路上的电表，用于读取母线电压和电流，再由软件得到功率信息。
+- 霍尔信号提供脉冲反馈，PCNT 负责硬件计数，避免由 CPU 持续轮询每个脉冲。
+- BLE 是手机和控制板之间的近距离通信通道；微信小程序负责连接设备、下发控制并呈现数字和曲线。
+
+这些描述对应当前样机的功能链路。器件额定值、保护配合和最终应用等级仍需要结合完整电路、负载和测试记录判断。
+
+### 为什么最终选择 BLE
+
+我最初尝试在同一块控制板上同时开启 Wi-Fi SoftAP 和 BLE，让手机既能连设备热点又能使用小程序。实际联调时，我观察到部分手机和现场组合出现热点握手反复、BLE 指令需要重试的情况。这是本次原型的观察，不表示所有 SoftAP 状态都会不稳定。
+
+Wi-Fi 和 BLE 都会使用 2.4GHz 射频资源，需要由芯片的共存机制进行时分安排。当热点维护、连接握手和 BLE 数据交换同时发生时，时间片分配会影响这次测试中的交互表现。我参考了 [Espressif 的 RF 共存指南](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html)，把这件事作为系统边界来处理，而不是把某一次手机现象写成普遍定律。
+
+在当前方案中，我关停了 SoftAP，只保留 BLE 作为小程序的本地通道。这样使用时不必让手机切换到设备热点，也不需要填写 IP 地址；连接速度和通信延迟仍会随手机型号、系统状态和无线环境变化。
+
+### 开发过程中解决的问题
+
+#### 内存压力
+
+**现象**：同时运行 FreeRTOS 任务、BLE 通信和界面数据缓冲时，片上可用堆空间承受了明显压力，偶发的连接或任务异常需要进一步排查。
+
+**判断**：所选开发板或模组提供了可用的 PSRAM，ESP-IDF 将它作为外部 SPI RAM 管理，适合承接一部分需要较大空间的分配。当前资料没有给出足够的具体模组身份信息，所以我不把容量和芯片内部结构写成确定结论。
+
+**修改**：在 ESP-IDF 配置中启用外部 SPI RAM 初始化和分配路径，并检查哪些缓冲可以放到这块外部内存；同时保留任务栈、实时控制和异常路径的片上资源检查。
+
+**当前结果**：本次样机运行中的动态分配压力得到缓解，BLE 和界面缓冲可以继续联调；不同固件版本和板卡配置仍需要单独复核。
+
+#### 遥测数据有噪声
+
+**现象**：电机 PWM 斩波让电流采样出现开关纹波，手机上的电流、功率数字和曲线不够稳定。
+
+**判断**：问题同时涉及功率级噪声、INA226 转换设置、采样电阻和 UI 更新节奏，不能只靠把某一个寄存器写成固定值来概括。
+
+**修改**：根据采样电阻、预期最大电流和所需的 Current_LSB 重新核对 INA226 的校准与转换设置；软件侧使用 EMA 做平滑，并保留原始值与平滑值的区分。这里不沿用草稿中未经推导的固定分辨率或固定平均次数。
+
+**当前结果**：在本次负载观察中，数字和曲线的可读性有所改善；采样误差、负载变化和不同功率级条件仍需要更多数据验证。
+
+#### 图表量程跳动
+
+**现象**：刚开始采集时，低电流曲线容易贴近图表顶部；历史窗口变化后，纵轴基准又会突然改变。
+
+**判断**：历史队列预填的零值与刚产生的非零值同时存在时，最小值和最大值的跨度会放大归一化位置；当旧零值退出窗口后，备用量程逻辑又可能让基准跳动。
+
+**修改**：电流曲线固定以零作为下边界，并按实际最大值使用有限的阶梯量程；对接近零跨度的窗口保留稳定的备用范围，不让单个新样本直接决定整张图的比例。
+
+**当前结果**：本次连续采样中，曲线位置比原先更容易阅读；这只是当前算法和测试窗口下的结果，不能替代更长时间和更多负载条件的验证。
+
+### 原理与关键设定
+
+- 控制链路用 PWM 调节输出，启停由状态逻辑管理；方向切换前保留短暂中性区，降低功率级直接换向的风险。这个间隔应结合器件、负载和保护设计确认。
+- INA226 的电流分辨率不是脱离电路就能固定下来的数字。它取决于采样电阻、预期最大电流、Current_LSB 和校准寄存器之间的关系。我以 [TI 的 INA226 数据手册](https://www.ti.com/lit/ds/symlink/ina226.pdf) 作为寄存器和换算关系的官方参考。
+- 霍尔脉冲由 PCNT 做硬件计数，作用是减少连续 CPU 轮询；它不等于 CPU 完全不参与，也不自动把脉冲数变成已经标定的转速或绝对位置。
+- FreeRTOS 负责把控制、通信和数据处理拆成任务；PSRAM 由 ESP-IDF 作为外部 SPI RAM 管理，使用时仍要考虑访问方式、生命周期和实时路径。
+- EMA 只负责让遥测显示更容易观察，不能替代电流保护、堵转判断或安全认证。PWM、采样转换和 UI 刷新设定也必须以当前功率级和负载测试为依据。
+
+### 当前限制与后续计划
+
+当前样机仍有这些明确边界：
+
+- 霍尔数据目前主要是脉冲计数，不代表已经完成速度标定，也不提供绝对位置结论。
+- BLE 本地控制已经用于本次样机联调，但手机兼容性、无线环境和长期连接表现仍需要更多组合测试。
+- W5500、S7-1500 和 Modbus TCP 目前都属于后续集成方向，不是这篇记录中的已实现功能。
+- 闭环速度或位置控制、保护测试、EMC 测试、温升测试和长时间运行测试，都需要建立测试条件、判定标准和记录后再下结论。
+
+### 参考资料
+
+- [Espressif ESP-IDF RF coexistence guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html)：用于理解 Wi-Fi 与 BLE 共享射频资源时的共存机制。
+- [Texas Instruments INA226 datasheet](https://www.ti.com/lit/ds/symlink/ina226.pdf)：用于核对采样、电流换算和校准寄存器关系。`,
+    contentEn: `### What is it?
+
+I made a brushed DC motor control system. It connects a motor power stage, an ESP32-S3 controller, and a WeChat mini program: the phone handles operation and status viewing while the controller receives commands, drives the motor, and acquires operating data.
+
+### What does it implement?
+
+The current prototype supports motor start and stop, PWM output adjustment, direction switching, and acquisition of bus voltage, current, power, and Hall pulse data. The data is sent to the WeChat mini program over BLE and shown as numeric values and live curves.
+
+### Is it convenient to use?
+
+The phone does not need to join a device-created Wi-Fi hotspot or accept an IP address. After powering the prototype, I select and connect to the corresponding BLE device in the WeChat mini program, then use the same page for control and status viewing. Connection speed and communication latency depend on the phone model, system state, and local wireless environment, so I do not promise a fixed connection time or absolute latency.
+
+### Actual use
+
+My test flow was:
+
+1. Power the controller and motor prototype.
+2. Open the WeChat mini program and scan for the corresponding BLE device.
+3. Select and connect to the device, then set direction and PWM output.
+4. Start the motor and observe voltage, current, power, Hall pulses, and trend curves.
+5. Stop the motor after the observation and disconnect power.
+
+This is prototype testing, not a production safety conclusion. I disconnect power before wiring or rewiring, use a current-limited supply and a suitable load, and operate according to the motor, power-stage, and enclosure conditions.
+
+### What the system is made of
+
+In everyday terms, the parts have these jobs:
+
+- The ESP32-S3 is the coordinator on the controller board. It receives phone commands, schedules PWM and data acquisition, and sends status back over BLE.
+- The H-bridge and power stage turn control signals into current direction and output at the motor. The current prototype uses an IR2104 gate driver and MOSFET power devices, with a short neutral interval before direction changes.
+- The INA226 is like a meter placed in the supply path. It reads bus voltage and current, and software derives the power value.
+- The Hall signal provides pulses. PCNT counts them in hardware so the CPU does not have to poll every pulse continuously.
+- BLE is the nearby communication path, while the WeChat mini program connects to the device, sends control commands, and presents numeric values and curves.
+
+These descriptions match the current prototype path. Device ratings, protection coordination, and application class still depend on the complete circuit, load, and test record.
+
+### Why I chose BLE
+
+I first tried running Wi-Fi SoftAP and BLE on the same controller so the phone could use a device hotspot and the mini program at the same time. During prototype integration, I observed repeated hotspot handshakes and occasional BLE command retries with some phone and environment combinations. This is an observation from this prototype, not a claim that every SoftAP state is unstable.
+
+Wi-Fi and BLE share 2.4GHz RF resources and rely on a coexistence mechanism to schedule time. When hotspot maintenance, connection handshakes, and BLE telemetry happen together, time allocation can affect the interaction seen in a particular test. I used [Espressif's RF coexistence guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html) to frame this as a system boundary rather than a universal rule.
+
+The current design disables SoftAP and keeps BLE as the mini program's local channel. The phone therefore does not need to switch to a device hotspot or enter an IP address; connection speed and communication latency still vary with the phone, system state, and wireless environment.
+
+### Problems solved during development
+
+#### Memory pressure
+
+**Phenomenon**: Running FreeRTOS tasks, BLE communication, and UI buffers together put visible pressure on on-chip heap space, and occasional connection or task anomalies needed further investigation.
+
+**Judgment**: The selected board or module provides usable PSRAM, which ESP-IDF manages as external SPI RAM and which can hold some larger allocations. The available record does not identify the exact module sufficiently, so I do not turn a capacity or module identity into a fixed claim.
+
+**Change**: I enabled the external SPI RAM initialization and allocation path in ESP-IDF, checked which buffers could use that memory, and kept task stacks, real-time control, and exception paths under on-chip resource review.
+
+**Current result**: Dynamic-allocation pressure was eased during this prototype run, allowing BLE and UI-buffer integration to continue; other firmware versions and board configurations still need separate checks.
+
+#### Noisy telemetry
+
+**Phenomenon**: PWM chopping introduced switching ripple into current measurement, making current and power values and curves harder to read on the phone.
+
+**Judgment**: The issue involves power-stage noise, INA226 conversion settings, the shunt, and UI update cadence. It cannot be summarized by writing one fixed register value.
+
+**Change**: I rechecked INA226 calibration and conversion settings against the shunt, expected maximum current, and required Current_LSB. The software side uses EMA smoothing while retaining the distinction between raw and smoothed values. I did not carry forward the draft's unsupported fixed resolution or fixed averaging count.
+
+**Current result**: Numeric and curve readability improved in this load observation; sampling error, load transitions, and different power-stage conditions still require more data.
+
+#### Chart-range jumping
+
+**Phenomenon**: At the beginning of acquisition, a low-current curve could sit near the top of the chart; after the history window changed, the vertical scale could move suddenly.
+
+**Judgment**: Prefilled zeros and newly acquired non-zero values coexist in the history queue, which enlarges the normalization span. When old zeros leave the window, fallback range logic can change the baseline again.
+
+**Change**: I kept zero as the lower boundary of the current chart and used finite step ranges based on the observed maximum. A stable fallback range remains for near-zero spans so one new sample does not decide the scale of the whole chart.
+
+**Current result**: The curve was easier to read during this continuous-sampling run; this result belongs to the current algorithm and test window and is not a universal guarantee.
+
+### Principles and key settings
+
+- The control path uses PWM output adjustment and state logic for start and stop. It keeps a short neutral interval before direction switching to reduce direct reversal stress on the power stage; the interval must be confirmed against the device, load, and protection design.
+- INA226 current resolution is not a circuit-independent constant. It depends on the shunt, expected maximum current, Current_LSB, and the calibration register relationship. I use [TI's INA226 datasheet](https://www.ti.com/lit/ds/symlink/ina226.pdf) as the official reference for conversion and calibration.
+- Hall pulses are counted by PCNT in hardware, reducing continuous CPU polling. This does not mean that the CPU is never involved, and pulse counts are not automatically calibrated speed or absolute position.
+- FreeRTOS separates control, communication, and data-processing tasks. ESP-IDF manages PSRAM as external SPI RAM, and its use still needs review of access patterns, lifetime, and real-time paths.
+- EMA makes telemetry easier to observe; it does not replace current protection, stall judgment, or safety validation. PWM, conversion, and UI-refresh settings must remain tied to the actual power stage and load tests.
+
+### Current limitations and next steps
+
+The current prototype has these boundaries:
+
+- Hall data is currently pulse-count data. It is not a completed speed calibration and does not provide an absolute-position conclusion.
+- BLE local control was used in this prototype integration, but phone compatibility, wireless conditions, and long-duration connection behavior need more combinations of testing.
+- W5500, S7-1500, and Modbus TCP are future integration directions, not implemented functions in this record.
+- Closed-loop speed or position control, protection tests, EMC tests, temperature-rise tests, and long-duration operation tests require defined conditions, acceptance criteria, and records before conclusions can be made.
+
+### References
+
+- [Espressif ESP-IDF RF coexistence guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html): background for Wi-Fi and BLE shared-RF coexistence.
+- [Texas Instruments INA226 datasheet](https://www.ti.com/lit/ds/symlink/ina226.pdf): reference for shunt measurement, current conversion, and calibration.
+`
   }
 ];
 
@@ -1436,7 +1731,7 @@ export const DIGITAL_TWIN_COMPARISONS: DigitalTwinComparisonItem[] = [
 export const ERP_MES_FLOW_STEPS: ErpMesFlowStep[] = [
   {
     step: 1,
-    level: 'L4 ERP',
+    level: 'Level 4 ERP',
     title: '销售订单与物料需求计划 (MRP)',
     titleEn: 'Sales Order & MRP Run',
     description: '根据客户交付周期与安全库存，运行 MRP 计算原料采购建议与总装生产订单。',
@@ -1445,7 +1740,7 @@ export const ERP_MES_FLOW_STEPS: ErpMesFlowStep[] = [
   },
   {
     step: 2,
-    level: 'L3 MES',
+    level: 'Level 3 MES',
     title: '高级排产 (APS) 与工单下发',
     titleEn: 'Advanced Planning & Scheduling (APS)',
     description: '结合机台当前健康状态、模具齐套率及物料批次，分解为工序级派工单 (Work Order)。',
@@ -1454,7 +1749,7 @@ export const ERP_MES_FLOW_STEPS: ErpMesFlowStep[] = [
   },
   {
     step: 3,
-    level: 'L2 SCADA',
+    level: 'SCADA L2/L3 boundary',
     title: '工位防错防呆与参数下装',
     titleEn: 'Poka-Yoke & Recipe Download',
     description: '扫码枪校验物料条码，确认无误后通过 PLC 通信将配方参数（温控/压力/力矩）下发。',
@@ -1463,7 +1758,7 @@ export const ERP_MES_FLOW_STEPS: ErpMesFlowStep[] = [
   },
   {
     step: 4,
-    level: 'L1 PLC',
+    level: 'Level 2 control',
     title: '硬实时加工与过程曲线采集',
     titleEn: 'Realtime Machining & Curve Ingestion',
     description: 'PLC 执行闭环控制，以 10ms 频率采集扭矩/压力/温度时序曲线并打上工件批次标签。',
@@ -1472,7 +1767,7 @@ export const ERP_MES_FLOW_STEPS: ErpMesFlowStep[] = [
   },
   {
     step: 5,
-    level: 'L3 MES',
+    level: 'Level 3 MES',
     title: '质量判定、过站记录与电子档案',
     titleEn: 'Quality Inspection & Genealogy Record',
     description: '判定良品/不良品，绑定单个工件的完整“数字出生证明”，自动触发返工或放行。',
@@ -1481,7 +1776,7 @@ export const ERP_MES_FLOW_STEPS: ErpMesFlowStep[] = [
   },
   {
     step: 6,
-    level: 'L4 ERP',
+    level: 'Level 4 ERP',
     title: '完工报工、实绩反冲与财务结算',
     titleEn: 'Production Backflush & Cost Settlement',
     description: 'MES 异步触发 ERP 接口：自动扣减原材料库存、增加成品库存、结算人工与机台电费成本。',

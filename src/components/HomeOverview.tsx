@@ -45,8 +45,8 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       iconColor: 'text-amber-500 bg-amber-50 dark:bg-amber-950/60 border-amber-200 dark:border-amber-800',
       titleZh: '💡 术语通识引导',
       titleEn: '💡 Terminology Guide',
-      descZh: '按照工业 4.0 垂直堆栈（L5 工业云至 L0 物理层）逐层收窄加深，以生活比喻拆解核心概念。',
-      descEn: 'Progressive ISA-95 stack walkthrough from Cloud to physical sensors, demystifying industrial concepts.',
+      descZh: '以 ISA-95 Level 0–4 为基准，并用边缘智能与工业云/企业级 AI 非编号扩展平面解释工业概念。',
+      descEn: 'ISA-95 Level 0–4 baseline with non-numbered Edge Intelligence and Industrial Cloud & Enterprise AI extensions.',
       tab: 'terminology' as ModuleCategory,
       badgeZh: '通识科普',
       badgeEn: 'Starter'
@@ -73,17 +73,17 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
       badgeZh: '即拷即用',
       badgeEn: 'Productivity'
     },
-    {
-      icon: FileText,
-      iconColor: 'text-blue-500 bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800',
-      titleZh: '📚 手记与实战成果',
-      titleEn: '📚 Notes & Achievements',
-      descZh: '收录 PLC Openness 自动化代码生成、SCADA 实时链路、数字孪生与自研硬件等成果归档。',
-      descEn: 'Archive of practical engineering achievements: PLC Openness, SCADA, Digital Twin & custom HW.',
-      tab: 'articles_archive' as ModuleCategory,
-      badgeZh: '工程成果',
-      badgeEn: 'Archive'
-    }
+      {
+        icon: FileText,
+        iconColor: 'text-blue-500 bg-blue-50 dark:bg-blue-950/60 border-blue-200 dark:border-blue-800',
+        titleZh: 'LEE的开发日记',
+        titleEn: "Lee's Dev Journal",
+        descZh: '按主题整理 PLC Openness、SCADA、数字孪生与自研硬件等开发记录。',
+        descEn: 'A focused journal of development records across PLC Openness, SCADA, digital twins and custom hardware.',
+        tab: 'articles_archive' as ModuleCategory,
+        badgeZh: '开发记录',
+        badgeEn: 'Journal'
+      }
   ];
 
   return (
@@ -119,27 +119,6 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
             </p>
           </div>
 
-          {/* Teek Hero Action Buttons (Exactly 2 Buttons) */}
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => onNavigateTab('terminology')}
-              className="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-md shadow-blue-500/15 flex items-center gap-2 transition-all cursor-pointer hover:scale-[1.02]"
-            >
-              <HelpCircle className="w-4 h-4 text-white" />
-              <span>{isZh ? '💡 术语通识引导' : '💡 Terminology Guide'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => onNavigateTab('articles_archive')}
-              className="px-6 py-3 rounded-2xl bg-white hover:bg-zinc-50 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-750 border border-zinc-200 dark:border-zinc-700 text-xs sm:text-sm font-bold shadow-2xs flex items-center gap-2 transition-all cursor-pointer hover:scale-[1.02]"
-            >
-              <FileText className="w-4 h-4 text-blue-500" />
-              <span>{isZh ? '📚 查阅手记与成果' : '📚 Browse Archive'}</span>
-            </button>
-          </div>
-
         </div>
 
       </section>
@@ -168,13 +147,13 @@ export const HomeOverview: React.FC<HomeOverviewProps> = ({
                   <h3 className="text-sm font-bold text-zinc-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                     {isZh ? feat.titleZh : feat.titleEn}
                   </h3>
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed">
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5 leading-relaxed">
                     {isZh ? feat.descZh : feat.descEn}
                   </p>
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center gap-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
+              <div className="pt-2 flex items-center gap-1 text-sm font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-1 transition-transform">
                 <span>{isZh ? '进入专区' : 'Explore'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </div>

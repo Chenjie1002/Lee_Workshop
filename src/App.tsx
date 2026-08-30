@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { Github, ExternalLink } from 'lucide-react';
 import { 
@@ -17,7 +17,6 @@ import {
 } from './data/initialData';
 import { 
   Article, 
-  ModuleCategory, 
   PlcCommit, 
   PlcBlock, 
   HardwareProject, 
@@ -27,7 +26,8 @@ import {
   AppTheme,
   AppLanguage,
   UserRole,
-  UserAuth
+  UserAuth,
+  AppModuleCategory
 } from './types';
 import { Navbar } from './components/Navbar';
 import { HomeOverview } from './components/HomeOverview';
@@ -42,10 +42,12 @@ import { NavigationDirectory } from './components/NavigationDirectory';
 import { FutureLab } from './components/FutureLab';
 import { TerminologyGuide } from './components/TerminologyGuide';
 import { ArticlesArchiveHub } from './components/ArticlesArchiveHub';
+import { ProjectsWorksHub } from './components/ProjectsWorksHub';
+import { PersonalSitesHub } from './components/PersonalSitesHub';
 import { ProductivityAiHub } from './components/ProductivityAiHub';
 import { EdgeAiHub } from './components/EdgeAiHub';
 import { AiItHub } from './components/AiItHub';
-import { ArticleModal } from './components/ArticleModal';
+import { ArticleModal, ArticlePresentation } from './components/ArticleModal';
 import { PlatformAdvisorModal } from './components/PlatformAdvisorModal';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { AiAssistantBubble } from './components/AiAssistantBubble';
@@ -110,13 +112,25 @@ export default function App() {
   }, [auth]);
 
   // Navigation State
-  const [activeTab, setActiveTab] = useState<'overview' | ModuleCategory>('overview');
+  const [activeTab, setActiveTab] = useState<AppModuleCategory>('overview');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   // Persistent / Local State
   const [articles, setArticles] = useState<Article[]>(() => {
     const saved = localStorage.getItem('indu4_articles');
-    return saved ? JSON.parse(saved) : INITIAL_ARTICLES;
+    if (!saved) return INITIAL_ARTICLES;
+
+    try {
+      const savedArticles = JSON.parse(saved) as Article[];
+      return savedArticles.map((savedArticle) => {
+        const canonicalArticle = INITIAL_ARTICLES.find((article) => article.id === savedArticle.id);
+        return canonicalArticle?.cover && !savedArticle.cover
+          ? { ...savedArticle, cover: canonicalArticle.cover }
+          : savedArticle;
+      });
+    } catch {
+      return INITIAL_ARTICLES;
+    }
   });
 
   const [commits, setCommits] = useState<PlcCommit[]>(() => {
@@ -148,6 +162,20 @@ export default function App() {
   const [activeArticle, setActiveArticle] = useState<Article | null>(null);
   const [isArticleModalOpen, setIsArticleModalOpen] = useState<boolean>(false);
   const [isArticleEditing, setIsArticleEditing] = useState<boolean>(false);
+  const [articlePresentation, setArticlePresentation] = useState<ArticlePresentation>('modal');
+  const articleOriginScrollYRef = useRef(0);
+  const articleOriginTabRef = useRef<AppModuleCategory>('articles_archive');
+  const pageOpenScrollPendingRef = useRef(false);
+  const handledArticleHashRef = useRef(false);
+
+  useEffect(() => {
+    const previousScrollRestoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = 'manual';
+
+    return () => {
+      window.history.scrollRestoration = previousScrollRestoration;
+    };
+  }, []);
 
   // Sync to localStorage
   useEffect(() => {
@@ -170,8 +198,50 @@ export default function App() {
     localStorage.setItem('indu4_future_cards', JSON.stringify(futureCards));
   }, [futureCards]);
 
+  const clearArticleReadingState = () => {
+    setIsArticleModalOpen(false);
+    setActiveArticle(null);
+    setIsArticleEditing(false);
+    setArticlePresentation('modal');
+  };
+
+  const removeArticleHash = () => {
+    if (typeof window === 'undefined' || !window.location.hash.startsWith('#article/')) return;
+
+    const url = new URL(window.location.href);
+    url.hash = '';
+    window.history.replaceState(window.history.state, '', `${url.pathname}${url.search}`);
+  };
+
+  const openArticlePage = (article: Article, pushHistory: boolean) => {
+    articleOriginScrollYRef.current = window.scrollY;
+    articleOriginTabRef.current = activeTab;
+    pageOpenScrollPendingRef.current = true;
+    setActiveArticle(article);
+    setIsArticleEditing(false);
+    setArticlePresentation('page');
+    setIsArticleModalOpen(true);
+
+    if (pushHistory) {
+      window.history.pushState(
+        { leeArticlePage: true, articleId: article.id },
+        '',
+        `#article/${encodeURIComponent(article.id)}`
+      );
+    }
+  };
+
   // Handlers
   const handleOpenArticle = (article: Article) => {
+    const openAsPage = typeof window !== 'undefined'
+      && window.matchMedia('(max-width: 767px)').matches;
+
+    if (openAsPage) {
+      openArticlePage(article, true);
+      return;
+    }
+
+    setArticlePresentation('modal');
     setActiveArticle(article);
     setIsArticleEditing(false);
     setIsArticleModalOpen(true);
@@ -182,6 +252,11 @@ export default function App() {
       setIsAdminLoginOpen(true);
       return;
     }
+    if (isArticleModalOpen && articlePresentation === 'page') {
+      removeArticleHash();
+      clearArticleReadingState();
+    }
+    setArticlePresentation('modal');
     setActiveArticle(null);
     setIsArticleEditing(true);
     setIsArticleModalOpen(true);
@@ -213,6 +288,114 @@ export default function App() {
     }
     setArticles((prev) => prev.filter((a) => a.id !== id));
   };
+
+  const handleCloseArticlePage = () => {
+    if (typeof window === 'undefined') {
+      clearArticleReadingState();
+      return;
+    }
+
+    if (window.history.state?.leeArticlePage === true) {
+      window.history.back();
+      return;
+    }
+
+    removeArticleHash();
+    clearArticleReadingState();
+  };
+
+  const handleSelectTab = (tab: AppModuleCategory) => {
+    const wasArticlePageOpen = isArticleModalOpen && articlePresentation === 'page';
+
+    if (wasArticlePageOpen) {
+      removeArticleHash();
+      clearArticleReadingState();
+    }
+
+    setActiveTab(tab);
+    setSearchQuery('');
+
+    if (wasArticlePageOpen) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
+  // A page open scrolls to the reader only after its normal-flow DOM is committed.
+  useEffect(() => {
+    if (!isArticleModalOpen || articlePresentation !== 'page' || !pageOpenScrollPendingRef.current) return;
+
+    pageOpenScrollPendingRef.current = false;
+    const frame = window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeArticle, articlePresentation, isArticleModalOpen]);
+
+  // Browser Back owns the page-close transition and restores the originating list state.
+  useEffect(() => {
+    const handlePopState = () => {
+      if (!isArticleModalOpen || articlePresentation !== 'page') return;
+      if (window.history.state?.leeArticlePage === true) return;
+
+      const originTab = articleOriginTabRef.current;
+      const originScrollY = articleOriginScrollYRef.current;
+      removeArticleHash();
+      clearArticleReadingState();
+
+      if (activeTab !== originTab) {
+        setActiveTab(originTab);
+      }
+
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: originScrollY, behavior: 'auto' });
+        window.requestAnimationFrame(() => {
+          window.scrollTo({ top: originScrollY, behavior: 'auto' });
+        });
+      });
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [activeTab, articlePresentation, isArticleModalOpen]);
+
+  // Support a direct mobile #article/<id> entry without pushing another history entry.
+  useEffect(() => {
+    const handleArticleHash = () => {
+      if (typeof window === 'undefined' || !window.matchMedia('(max-width: 767px)').matches) return;
+
+      const hash = window.location.hash;
+      if (!hash.startsWith('#article/')) {
+        handledArticleHashRef.current = false;
+        return;
+      }
+
+      if (isArticleModalOpen || handledArticleHashRef.current) return;
+
+      let articleId = '';
+      try {
+        articleId = decodeURIComponent(hash.slice('#article/'.length));
+      } catch {
+        removeArticleHash();
+        handledArticleHashRef.current = false;
+        return;
+      }
+
+      const found = articles.find((article) => article.id === articleId);
+      if (!found) {
+        removeArticleHash();
+        handledArticleHashRef.current = false;
+        return;
+      }
+
+      handledArticleHashRef.current = true;
+      openArticlePage(found, false);
+    };
+
+    handleArticleHash();
+    window.addEventListener('hashchange', handleArticleHash);
+    return () => window.removeEventListener('hashchange', handleArticleHash);
+  }, [activeTab, articles, isArticleModalOpen]);
 
   // Admin login handler with backend fallback
   const handleAdminLogin = async (username: string, pass: string): Promise<boolean> => {
@@ -310,6 +493,7 @@ export default function App() {
     : [];
 
   const isZh = lang === 'zh';
+  const isArticlePageOpen = isArticleModalOpen && articlePresentation === 'page' && Boolean(activeArticle);
 
   return (
     <div className={`min-h-screen ${theme === 'dark' ? 'dark' : ''} bg-[#fafafa] dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 flex flex-col font-sans transition-colors duration-200 selection:bg-blue-600 selection:text-white`}>
@@ -317,10 +501,7 @@ export default function App() {
       {/* Top Navbar with Theme, Language, Search and Admin Authentication */}
       <Navbar
         activeTab={activeTab}
-        onSelectTab={(tab) => {
-          setActiveTab(tab);
-          setSearchQuery('');
-        }}
+        onSelectTab={handleSelectTab}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         onOpenAdminLogin={() => setIsAdminLoginOpen(true)}
@@ -333,8 +514,25 @@ export default function App() {
       />
 
       {/* Main Content Area */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-        
+      <main className="flex-1 min-w-0 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        {isArticlePageOpen && activeArticle && (
+          <ArticleModal
+            article={activeArticle}
+            isOpen
+            isEditing={false}
+            presentation="page"
+            returnLabel={articleOriginTabRef.current === 'articles_archive'
+              ? (isZh ? '返回 LEE的开发日记' : "Back to Lee's Dev Journal")
+              : (isZh ? '返回上一页' : 'Back')}
+            lang={lang}
+            isAdmin={auth.isAdmin}
+            onClose={handleCloseArticlePage}
+            onSave={handleSaveArticle}
+            onDelete={handleDeleteArticle}
+          />
+        )}
+
+        <div className={isArticlePageOpen ? 'hidden' : undefined}>
         {/* Global Search Results Overlay/View if search active */}
         {searchQuery.trim() ? (
           <div className="space-y-6">
@@ -396,7 +594,7 @@ export default function App() {
               <HomeOverview
                 articles={articles}
                 commits={commits}
-                onNavigateTab={(cat) => setActiveTab(cat)}
+                onNavigateTab={handleSelectTab}
                 onOpenArticle={handleOpenArticle}
                 onOpenPlatformAdvisor={() => setIsPlatformAdvisorOpen(true)}
                 onOpenNewArticle={handleOpenNewArticle}
@@ -408,7 +606,8 @@ export default function App() {
 
             {activeTab === 'terminology' && (
               <TerminologyGuide
-                onNavigateTab={(cat) => setActiveTab(cat)}
+                articles={articles}
+                onNavigateTab={handleSelectTab}
                 onOpenArticleById={(articleId) => {
                   const found = articles.find(a => a.id === articleId);
                   if (found) handleOpenArticle(found);
@@ -416,6 +615,20 @@ export default function App() {
                 lang={lang}
                 userRole={userRole}
               />
+            )}
+
+            {activeTab === 'projects_works' && (
+              <ProjectsWorksHub
+                projects={projects}
+                articles={articles}
+                onOpenArticle={handleOpenArticle}
+                onNavigateTab={handleSelectTab}
+                lang={lang}
+              />
+            )}
+
+            {activeTab === 'personal_sites' && (
+              <PersonalSitesHub lang={lang} />
             )}
 
             {activeTab === 'articles_archive' && (
@@ -514,7 +727,7 @@ export default function App() {
                 clips={clips}
                 onAddClip={handleAddClip}
                 onDeleteClip={handleDeleteClip}
-                onNavigateTab={(tab) => setActiveTab(tab)}
+                onNavigateTab={handleSelectTab}
                 lang={lang}
                 userRole={userRole}
               />
@@ -537,6 +750,7 @@ export default function App() {
             )}
           </>
         )}
+        </div>
 
       </main>
 
@@ -571,19 +785,19 @@ export default function App() {
       </footer>
 
       {/* Modals */}
-      <ArticleModal
-        article={activeArticle}
-        isOpen={isArticleModalOpen}
-        isEditing={isArticleEditing}
-        lang={lang}
-        isAdmin={auth.isAdmin}
-        onClose={() => {
-          setIsArticleModalOpen(false);
-          setActiveArticle(null);
-        }}
-        onSave={handleSaveArticle}
-        onDelete={handleDeleteArticle}
-      />
+      {isArticleModalOpen && articlePresentation === 'modal' && (
+        <ArticleModal
+          article={activeArticle}
+          isOpen
+          isEditing={isArticleEditing}
+          presentation="modal"
+          lang={lang}
+          isAdmin={auth.isAdmin}
+          onClose={clearArticleReadingState}
+          onSave={handleSaveArticle}
+          onDelete={handleDeleteArticle}
+        />
+      )}
 
       <PlatformAdvisorModal
         isOpen={isPlatformAdvisorOpen}
@@ -602,10 +816,7 @@ export default function App() {
       {/* Floating AI Search & Knowledge Assistant Bubble */}
       <AiAssistantBubble
         articles={articles}
-        onNavigateTab={(tab) => {
-          setActiveTab(tab);
-          setSearchQuery('');
-        }}
+        onNavigateTab={handleSelectTab}
         onOpenArticleById={(articleId) => {
           const found = articles.find(a => a.id === articleId);
           if (found) {
